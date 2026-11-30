@@ -75,13 +75,13 @@ CREATE TABLE Archivos(
   verificado BOOL NOT NULL,
   asignaturasId INT NOT NULL,
   subidor INT NOT NULL,
-  editor INT,																						###### CAMBIO 						
-  revisor INT,																						###### CAMBIO
+  editor INT,
+  revisor INT,
   PRIMARY KEY(archivosId),
   FOREIGN KEY(asignaturasId) REFERENCES Asignaturas(asignaturasId),
   FOREIGN KEY(subidor) REFERENCES Usuarios(numSocio),
-  FOREIGN KEY(editor) REFERENCES Usuarios(numSocio), 									###### CAMBIO
-  FOREIGN KEY(revisor) REFERENCES Usuarios(numSocio)  								###### CAMBIO
+  FOREIGN KEY(editor) REFERENCES Usuarios(numSocio),
+  FOREIGN KEY(revisor) REFERENCES Usuarios(numSocio)
 );
 
 
