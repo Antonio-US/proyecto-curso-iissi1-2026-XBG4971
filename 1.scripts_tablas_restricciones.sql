@@ -29,6 +29,9 @@ CREATE TABLE Usuarios(
   PRIMARY KEY(numSocio),
   UNIQUE(correo),
   UNIQUE(teléfono)
+  CHECK(correo LIKE '%_@_%._%')
+  CONSTRAINT telefonosValidos CHECK(teléfono >= 600000000 AND teléfono <= 999999999)
+  CONSTRAINT contraseñaValida CHECK(CHAR_LENGTH(contraseña) <= 8)
 );
 
 
@@ -63,6 +66,7 @@ CREATE TABLE Asignaturas(
   titulacion VARCHAR(255) NOT NULL,
   anoCarrera INT NOT NULL,
   PRIMARY KEY(asignaturasId)
+  CHECK(anoCarrera BETWEEN 1 AND 4)
 );
 
 
@@ -88,6 +92,8 @@ CREATE TABLE Archivos(
 		ON DELETE SET NULL,
   FOREIGN KEY(revisor) REFERENCES Usuarios(numSocio)
 		ON DELETE SET NULL
+  CHECK(numDescargas >= 0)
+  CHECK(formato IN ('.pdf', '.doc', '.pptx', '.zip')
 );
 
 
@@ -105,6 +111,7 @@ CREATE TABLE Rechazos(
   FOREIGN KEY(archivosId) REFERENCES Archivos(archivosId)
 		ON DELETE CASCADE,
   UNIQUE(numSocio, archivosId)
+  CHECK(razon <> '')
 );
 
 
@@ -123,6 +130,8 @@ PRIMARY KEY(mentoriasId),
   FOREIGN KEY(asignaturasId) REFERENCES Asignaturas(asignaturasId),
   FOREIGN KEY(usuarioMentor) REFERENCES Usuarios(numSocio),
   FOREIGN KEY(usuarioMentorado) REFERENCES Usuarios(numSocio)
+  CONSTRAINT fecha CHECK(fechaInicio <= fechaFin)
+  CHECK(usuarioMentor <> usuarioMentorado)
 );
 
 
@@ -162,6 +171,8 @@ CREATE TABLE Valoraciones(
   FOREIGN KEY(archivosId) REFERENCES Archivos(archivosId)
 		ON DELETE CASCADE,
   UNIQUE(descargador, respondedor, archivosId)
+  CONSTRAINT puntuacionValida CHECK(puntuacion BETWEEN 1 AND 5)
+  CONSTRAINT camposNoVacios CHECK(reseña <> '' AND respuestaAdministrador <> '')
 );
 
 
@@ -186,6 +197,7 @@ CREATE TABLE Peticiones(
   FOREIGN KEY(archivosId) REFERENCES Archivos(archivosId)
 		ON DELETE SET NULL,
   FOREIGN KEY(asignaturasId) REFERENCES Asignaturas(asignaturasId)
+  CONSTRAINT camposNoVacios CHECK(asunto <> '' AND mensajeUsuario <> '' AND formato <> '' AND respuestaAdministrador <> '')
 );
 
 
@@ -237,6 +249,7 @@ CREATE TABLE UsuariosUsuarios(
   FOREIGN KEY(editado) REFERENCES Usuarios(numSocio)
 		ON DELETE CASCADE,
   UNIQUE(editor, editado)
+  CONSTRAINT distintos CHECK(editor <> editado)
 );
 
 
