@@ -130,7 +130,7 @@ Como usuario, quiero que los archivos puedan descargarse a mi elección contabil
 Como usuario, quiero poder calificar la utilidad de cada archivo mediante un sistema de calificación basado en una puntuación y una reseña, para informar u opinar sobre un archivo. 
 
 #### R.F.16. Listado de usuarios: **MEEEEEEHHHHHH: Esto no sería la RN 16?**
-Como administrador, quiero gestionar las cuentas de los socios, para mantener el control de acceso a Nox mediante un panel de administrador donde se pueda editar y eliminar cuentas de usuario así como nivel de permisos, permisos de descargas de archivos... etc.
+Como administrador, quiero gestionar las cuentas de los socios, para mantener el control de acceso a Nox mediante un panel de administrador donde se pueda editar y  cuentas de usuario así como nivel de permisos, permisos de descargas de archivos... etc.
 
 #### R.F.17. Suspensión y restauración del acceso: 
 Como administrador, quiero poder suspender las cuentas a los socios en caso de incumplir la normativa así como la posibilidad de restaurarlas posteriormente, para poder permitir de nuevo la visualización de los archivos de Nox. 
@@ -141,6 +141,25 @@ Como presidente quiero que queden registradas todas las mentorías en realizaci�
 #### R.F.20. Petición de archivos: 
 Como usuario quiero poder realizar peticiones sobre un archivos concreto demandado siendo los administradores los responsables de satisfacer las peticiones para complementar los servicios ofrecidos por la aplicación.
 
+RF que hay que hacer
+administrador consulta informacion personal socios.
+presidente consulta informacion personal administradores 
+presidente consulta informacion personal socios.
+administrador crea mentoría
+administrador consulta mentoría
+administrador edita mentoría
+administrador consulta peticion
+administrador edita peticion
+administrador crea asignatura
+administrador elimina asignatura
+administrador edita asignatura
+usuarios consultan valoraciones
+
+RN que hay que hacer
+si se elimina una asignatura en los archivos de esa asignatura aparece [borrada]
+tras cumplirse una peticion se elimina pasada un mes
+un mes tras leerse una petición, si no ha sido cumplida, se elimina
+administrador edita valoracion
 #### 4.1.1. Requisitos de información
 
 ##### R.I.01. Información de los archivos
@@ -195,6 +214,7 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
 	- Mensaje del usuario
 	- Leído
 	- Cumplida
+    - fechaEdición
 	- Archivo
 
 #### 4.1.2. Reglas de negocio
@@ -204,44 +224,18 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
 
 **Prueba de aceptación**
 
-- Cuando un archivo es revisado por un administrador no aparece como verificado
 - Cuando un archivo es revisado por cuatro administradores, aceptado por tres, rechazado por uno, aparece como verificado
-- Cuando un archivo es revisado por un segundo administrador aparece como verificado
-- Cualquier revisión posterior no modifica su estado de verificado
 
 
-
-**Prueba de aceptación**
-
-- Cuando un archivo es revisado por un administrador no aparece como verificado
-- Cuando un archivo es revisado por un segundo administrador aparece como verificado
-- Cualquier revision posterior no modifica su estado de verificado
-
-
-##### R.N.02. Organización de acceso a aplicación
-
-- Como presidente quiero que todos lo usuarios posean un perfil completo (Nombre, contraseña, etc) dentro de la aplicación para poder ser fácilmente reconocibles
-
-**Prueba de aceptación**
-
-- Todos los usuarios cuentan con un perfil
-- El perfil de todos los usuarios está completo (Cuentan con nombre, contraseña, etc)
-##### R.N.03. Mantenimiento eficiente
-
-- Como presidente quiero tener la posibilidad de delegar el mantenimiento de la aplicación mediante un usuario técnico que tenga la exclusividad de acceso al código.
-
-**Prueba de aceptación**
-
-- Como técnico tengo acceso al código
-- Como usuario distinto a técnico no tengo acceso al código
 ##### R.N.04. Inicio de sesión
 
-- Como presidente quiero que los usuarios deban iniciar sesión a la aplicación mediante la información de su perfil (nombre/número de socio y contraseña) para facilitar su acceso a la aplicación
+- Como presidente quiero que los usuarios deban iniciar sesión a la aplicación mediante la información de su perfil (nombre de usuario y contraseña) para facilitar su acceso a la aplicación.
 
 **Prueba de aceptación**
 
-- Al intentar iniciar sesión debo introducir mi nombre/número de socio y contraseña
-- Si no introduzco mi nombre/número de socio y contraseña correctamente no puedo iniciar sesión
+- Al intentar iniciar sesión debo introducir mi nombrede usuario y contraseña
+- Si no introduzco mi nombre de usuario y contraseña correctamente no puedo iniciar sesión
+  
 ##### R.N.05. Control sobre socios
 
 - Como presidente quiero que solo puedan subir archivos los socios con antigüedad superior a una semana para asegurar el completo conocimiento de la normativa de la asociación por parte de los socios
@@ -250,22 +244,29 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
 
 - Si soy un socio con una antigüedad menor a una semana e intento subir un archivo me da error
 - Si soy un socio con una antigüedad superior a una semana e intento subir un archivo no me da error
+  
 ##### R.N.06. Medidas para la moderación
 
-- Como administrador quiero que los usuarios suspendidos no puedan subir ni descargar archivos para mantener la calidad de los archivos de la aplicación, sin impedir el estudio de los usuarios y como aliciente al uso correcto de la aplicación
+- Como administrador quiero que los socios suspendidos no puedan subir ni descargar archivos para mantener la calidad de los archivos de la aplicación, sin impedir el estudio de los usuarios y como aliciente al uso correcto de la aplicación
 
 **Prueba de aceptación**
 
 - Como administrador puedo suspender a usuarios
 - Si estoy en una cuenta suspendida he intento subir o descargar archivos me da error
+  
 ##### R.N.07. Preservación de material
 
-- Como presidente quiero que las cuentas de los usuarios puedan ser eliminadas permanentamente sin afectar a los archivos que hayan subido previamente, apareciendo en estos el autor como [borrado] para poder mantener un ambiente activo dentro de la aplicación sin eliminar archivos ya presentes
-
+- Como presidente quiero que las cuentas de los usuarios puedan ser eliminadas permanentamente, para mantener datos actualizados sobre los usuarios activos.
 **Prueba de aceptación**
-
+  
 - La cuenta de un usuario es eliminada
 - Intento iniciar sesión a esa cuenta y me da error
+
+##### R.N.08. Archivos sin propietario
+- Como usuario quiero que al consultar un archivo cuyo propietario ha sido borrado del sistema aparezca dicho propietario como [borrado para poder mantener un ambiente activo dentro de la aplicación sin eliminar archivos ya presentes
+
+**Prueba de aceptación**
+- La cuenta de un usuario es eliminada
 - El archivo subido por esa cuenta sigue disponible
 - El autor del archivo subido por este usuario aparece como [borrado]
 ##### R.N.08. Protección sobre permisos propios
@@ -287,16 +288,16 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
 - Como administrador mis permisos pueden ser rebajados a los de socio
 ##### R.N.10. Renovación de usuarios
 
-- Como administrador quiero que todas las cuentas de los socios sean automáticamente suspendidas en septiembre de cada año y los administradores tengamos que reactivarlas, para mantener la aplicación acorde a la renovación de miembros de la asociación ASTRA
+- Como administrador quiero que todas las cuentas de socios sean automáticamente suspendidas en septiembre de cada año y los administradores tengan que reactivarlas, para mantener la aplicación acorde a la renovación de miembros de la asociación ASTRA.
 
 **Prueba de aceptación**
 
-- Llegado septiembre todas las cuentas de los socios son suspendida
+- Llegado septiembre todas las cuentas de socios son suspendidas
 - Como socio si intento subir o descargar archivos me da error
 - Como administrador, presidente o técnico no me veo afectado
 ##### R.N.11. Control de calidad y utilidad
 
-- Como presidente quiero que los archivos de cursos anteriores sean eliminados si no supera cierto numero de descargas o presentan más de cierta puntuación, para mantener solo los archivos realmente útiles
+- Como presidente quiero que los archivos de cursos anteriores sean eliminados si no superan 10 descargas o presentan más de cierta puntuación, para mantener solo los archivos realmente útiles
 
 **Prueba de aceptación**
 
@@ -304,6 +305,14 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
 - Si el archivo supera cierta puntuación no es eliminado al comienzo del próximo curso
 - Si el archivo no supera cierto numero de descargas es eliminado al comienzo del próximo curso
 - Si el archivo no supera cierta puntuación  es eliminado al comienzo del próximo curso
+
+##### R.N.09. Gestión de roles y privilegios
+- Como presidente quiero que todos los registros de numero de descargas de los archivos verificados vuelvan a 0 al comienzo de cada curso (mes de septiembre)
+
+**Prueba de aceptación**
+- un archivo tiene 12 descargas
+- al curso siguiente el numero de descargas de el archivo pasa a 0
+
 
 ##### R.N.12. Control sobre el formato de los archivos
 - Como administrador quiero que los archivos que se suban a la aplicación tengan un tamaño límite de 50 MB y sean del tipo .pdf, .png, .jpg, .zip y extensiones propias de lenguajes de programación, para mantener el correcto funcionamiento e interacción con los usuarios.
@@ -313,14 +322,16 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
 - Intento subir un archivo de más de 50 MB, me da error.
 - Intento subir un archivo que no sea de las extensiones mencionadas, me da error.
 - En caso contrario puedo subir el archivo.
+- 
 ##### R.N.13. Permisos de edición de los socios
 
 - Como socio debo poder editar toda la información sobre mi cuenta salvo los permisos, la asignatura y formato de mis archivos y de mis peticiones junto con el mensaje de usuario en esa última. También debo poder editar la valoración de los archivos ajenos, todo esto para poder hacer correcto uso de la aplicación 
-
+(esto es una rf de usuarios edita info, rn usuarios no edita sus archivos, rf usuario crea valoraciones  ) MEH
 **Prueba de aceptación**
 
 - Cuando soy socio e intento editar la información sobre mi cuenta, asignatura y formato de mis archivos y valoración de los ajenos, mis peticiones o el mensaje de usuario de estas, no me da error
 - Si soy socio e intento editar cualquier otra cosa me da error
+- 
 ##### R.N.14. Permisos de lectura de los socios
 
 - Como socio debo poder leer toda la información de un archivo y el nombre de usuario y archivos de otros usuarios. También debo poder ver toda la información que puedo editar para hacer correcto uso de la aplicación 
