@@ -34,7 +34,7 @@ Nombre propio del proyecto/servicio solicitado por la clienta.
 Documento de carácter didáctico elaborado por personas basado en los conocimientos de ciertas áreas del ámbito que se desea estudiar.
 #### Usuario:
 Persona autorizada a participar dentro de la actividad que se realiza en la aplicación/servicio solicitado por la clienta. Se considera persona “autorizada” a aquella que sea miembro de la asociación.
-#### Autor:
+#### Propietario:
 Persona que ha subido un archivo a la aplicación, concretamente su nombre de usuario.
 #### Información personal:
 Se entiende por información personal datos tales como el nombre, apellido, número de teléfono, correo electrónico y dirección entre otros, pero se excluyen nombre de usuario y contraseña.
@@ -60,7 +60,7 @@ Permite marcar los archivos dándoles el distintivo de verificado por un adminis
 ##### de Registro:
 Permite crear cuentas de usuario a partir de información personal.
 ##### de Uso de cuentas:
-Concede el derecho de habilitar o deshabilitar el uso de una cuenta por completo, pero sin eliminarla.
+Concede el permiso de habilitar o deshabilitar el uso de una cuenta por completo, pero sin eliminarla.
 ##### de Eliminación:
 Da la capacidad de eliminar cuentas de usuario.
 
@@ -68,7 +68,7 @@ Da la capacidad de eliminar cuentas de usuario.
 
 ### 3.1. Requisitos generales
 #### R.G.01. Registro de material de estudio
-- Como presidente de la asociación de estudio Astra, quiero centralizar el material de estudio digital para proveer un buen servicio de aprendizaje a los socios de la asociación.
+- Como presidente de la asociación de estudio Astra, quiero centralizar los archivos para proveer un buen servicio de aprendizaje a los socios de la asociación.
 #### R.G.02. Repositorios y contenidos
 - Como Equipo directivo de Astra, queremos una búsqueda eficiente e intuitiva de los repositorios para facilitar el uso y gestión de la aplicación.
 #### R.G.03. Control de material
@@ -85,76 +85,59 @@ Da la capacidad de eliminar cuentas de usuario.
 #### Usuario socio
 - El usuario socio o base es aquel que sube archivos y puede visualizarlos, valorarlos y descargarlos. Tienen libertad para editar su perfil, información de usuario y datos personales.
 #### Usuario Administrador
-- Usuario encargado de moderar contenidos dentro de la aplicación y crear cuentas de socio. Este cuenta con los derechos de una cuenta de socio y además puede publicar apuntes, verificarlos, ocultarlos, y restringir los permisos referentes a archivos y uso de cuentas.
+- Usuario encargado de moderar archivos dentro de la aplicación y crear cuentas de socio. Este cuenta con los permisos de una cuenta de socio y además puede publicar archivos, verificarlos, ocultarlos, y restringir los permisos referentes a archivos y uso de cuentas.
 #### Usuario Presidente
-- Un usuario presidente tiene derechos de control total sobre los apuntes, permisos de uso de los perfiles y permisos de administración. Es el rango de máxima autoridad dentro de la gestión de permisos e información. 
+- Un usuario presidente tiene permisos de control total sobre los archivos, permisos de uso de los perfiles y permisos de administración. Es el rango de máxima autoridad dentro de la gestión de permisos e información. 
 #### Usuario Técnico
-- Es un usuario con control total sobre las cuentas y la estructura del programa de la aplicación pudiendo proveer de un servicio de mantenimiento y gestión de errores una vez puesta en marcha la aplicación. La manipulación de datos ajenos no debe darse en ningún caso salvo un motivo de fallo justificado relacionado exclusivamente con el software funcional de la aplicación.
+- Es un usuario superadministrador con control total sobre las cuentas y la estructura del programa de la aplicación pudiendo proveer de un servicio de mantenimiento y gestión de errores una vez puesta en marcha la aplicación. La manipulación de datos ajenos no debe darse en ningún caso salvo un motivo de fallo justificado relacionado exclusivamente con el software funcional de la aplicación.
 
 ## 4. Catálogo de requisitos
 
 ### 4.1. Requisitos funcionales
-- A continuación se redactan los requisitos funcionales que describen las principales funcionalidades que NOX debe proveer. Gestionar el repositorio académico de ASTRA, permitiendo a los estudiantes compartir, consultar y utilizar recursos académicos bajo un sistema de control de acceso y moderación. Así, los requisitos funcionales son los siguientes:
-
 #### R.F.01. Registro de usuarios: 
-Como presidente, quiero permitir a los administradores crear una cuenta de usuario entregando los datos personales que la aplicación les pida, para que Nox pueda identificar los usuarios que accedan al sistema. 
+Como administrador, quiero crear una cuenta de usuario entregando los datos personales que la aplicación les pida, para que Nox pueda identificar los usuarios que accedan al sistema. 
 
-#### R.F.02. Autenticación de usuarios: 
+#### R.F.02. Login de usuarios: 
 Como presidente, quiero que Nox permita realizar inicio y cierre de sesión aplicando un método de autenticación para que los usuarios puedan identificarse. 
 
 #### R.F.03. Gestión de roles y permisos: 
-Como presidente, quiero diferenciar entre usuarios ordinarios y autorizados, permitiendo establecer roles y permisos distintos para gestionar y controlar las funciones que cada usuario pueda desempeñar. 
+Como administrador, quiero establecer roles y permisos distintos para gestionar y controlar las funciones que cada socio pueda desempeñar.
 
-#### R.F.04. Control de acceso al repositorio: 
-Como presidente, quiero limitar el acceso al repositorio de recursos académicos según se sea usuario o no, para tener un control del acceso a Nox. 
+#### R.F.04. Subida de archivos: 
+Como usuario, quiero tener la capacidad de subir mis archivos, para quedar a disposicion de los administradores antes de que sean revisados. 
 
-#### R.F.05. Liberación de recursos académicos: 
-Como presidente, quiero permitir que los usuarios suban sus recursos y que estén disponibles para el resto de usuarios una vez revisados, para quedar al libre uso del resto de miembros. 
+#### R.F.05. Revision de archivos: 
+Como administrador, quiero poder revisar los archivos subidos, para que estén disponibles para el resto de usuarios. 
 
-#### R.F.06. Gestión de información de los recursos: 
-Como  administrador, quiero gestionar y clasificar correctamente la información de cada recurso académico liberado, para mejorar la gestión de los archivos. Asimismo, también debe garantizar al usuario la posibilidad de eliminar dicho recurso antes de ser verificado por un administrador.  
+#### R.F.06. Verificación de archivos: 
+Como administrador, quiero gestionar los archivos subidos verificando que cumplen la normativa vigente de ASTRA,rechazando justificadamente la verificación de un archivo, para mejorar la gestión de los archivos.
 
-#### R.F.07. Revisión de recursos: 
-Como administrador, quiero asegurar que los recursos publicados cumplen la normativa vigente de ASTRA, posibilitando a los usuarios autorizados visualizar el material que esté pendiente de revisión y tomar la decisión de si cumplen los criterios correspondientes para ser lanzados, para evitar la existencia dentro de Nox de archivos que no sean válidos. 
+#### R.F.07. Borrado de un archivo: 
+Como socio, quiero poder borrar un archivo que haya subido antes de que este sea verificado, para poder subsanar errores que se hayan llegado a cometer.
 
-#### R.F.08. Aprobación y rechazo de recursos: 
-Como administrador, quiero redactar el porqué de la eliminación o rechazo de un recurso académico liberado, para dejar constancia de una justificación válida para dicha decisión. 
+#### R.F.08. Retirada de archivo: 
+Como administrador, quiero retirar archivos que hayan sido subidos cuando se detecte el incumplimiento de la normativa o cualquier otra razón que justifique su retirada, para no tener archivos dentro de Nox que dañen la plataforma, en cualquier sentido. 
 
-#### R.F.09. Retirada de recursos: 
-Como administrador, quiero retirar recursos académicos que hayan sido subidos cuando se detecte el incumplimiento de la normativa o cualquier otra razón que justifique su retirada, para no tener archivos dentro de Nox que dañen la plataforma, en cualquier sentido. 
+#### R.F.09. Listado de archivos: 
+Como usuario, quiero poder listar los archivos que desee, filtrandolos por asignatura, carrera o curso, para poder encontrar mis archivos más rápidamente. 
 
-#### R.F.10. Búsqueda de recursos: 
-Como usuario, quiero poder buscar los recursos académicos que desee mediante el medio correspondiente para poder encontrar mis archivos más rápidamente. 
+#### R.F.10. Descarga de archivos: 
+Como usuario, quiero que los archivos puedan descargarse a mi elección contabilizando el número de descargas para cada archivo, para recabar datos de utilidad o fiabilidad entre otros.
 
-#### R.F.11. Filtrado de recursos. 
-Como presidente, quiero permitir que a la hora de buscar dichos recursos pueda aplicarse un filtrado por parámetros como la asignatura, carrera o curso, para alcanzar más rápido al resultado deseado. 
+#### R.F.11. Valoración de archivos: 
+Como usuario, quiero poder calificar la utilidad de cada archivo mediante un sistema de calificación basado en una puntuación y una reseña, para informar u opinar sobre un archivo. 
 
-#### R.F.12. Consulta de recursos: 
-Como usuario, quiero realizar una búsqueda de recursos académicos en un rango de archivos a elegir, para tener conocimiento de las opciones acordes a mis necesidades.
-
-#### R.F.13. Descarga de recursos: 
-Como administrador, quiero que los archivos puedan descargarse a elección del usuario contabilizando el número de descargas para cada archivo, para recabar datos de utilidad o fiabilidad entre otros.
-
-#### R.F.14. Reporte de recursos: 
-Como usuario, quiero poder detectar materiales que infrinjan normas de ASTRA, teniendo la posibilidad de comunicar incidencias relacionadas con el recurso académico para poder calificar la utilidad de los archivos mediante un sistema de calificación. 
-
-#### R.F.15. Gestión de incidencias y moderación: 
-Como presidente, quiero gestionar las incidencias comunicadas por los usuarios para emprender las acciones correspondientes sobre los usuarios que hayan subido el recurso académico infractor. 
-
-#### R.F.16. Gestión de usuarios: 
-Como administrador, quiero gestionar las cuentas de los usuarios, para mantener el control de acceso a Nox mediante un panel de administrador donde se pueda añadir, editar y eliminar cuentas de ususario así como nivel de permisos, derechos de descargas de archivos... etc. 
+#### R.F.16. Listado de usuarios: 
+Como administrador, quiero gestionar las cuentas de los socios, para mantener el control de acceso a Nox mediante un panel de administrador donde se pueda añadir, editar y eliminar cuentas de ususario así como nivel de permisos, permisos de descargas de archivos... etc. 
 
 #### R.F.17. Suspensión y restauración del acceso: 
-Como administrador, quiero poder suspender las cuentas a los usuarios en caso de incumplir la normativa así como la posibilidad de restaurarlas posteriormente, para poder permitir de nuevo la visualización de archivos y recursos de Nox. 
-
-#### R.F.18. Gestión del estado de los recursos: 
-Como administrador, quiero actualizar el estado de cada recurso (pendiente de revisión, aprobado, rechazado, retirado) para determinar si el archivo puede ser descargado por los estudiantes. 
+Como administrador, quiero poder suspender las cuentas a los socios en caso de incumplir la normativa así como la posibilidad de restaurarlas posteriormente, para poder permitir de nuevo la visualización de los archivos de Nox. 
 
 #### R.F.19. Registro de mentorías
 Como presidente quiero que queden registradas todas las mentorías en realización junto con la asigatura sobre la que trata y el material que utiliza para gestionar la información referente a las actividades de mentoría.
 
-#### R.F.20. Petición de recursos: 
-Como presidente quiero 	que los usuarios puedan realizar peticiones sobre el material concreto demandado siendo los administradores los responsables de satisfacer las peticiones para complementar los servicios ofrecidos por la aplicación.
+#### R.F.20. Petición de archivos: 
+Como usuario quiero poder realizar peticiones sobre un archivos concreto demandado siendo los administradores los responsables de satisfacer las peticiones para complementar los servicios ofrecidos por la aplicación.
 
 #### 4.1.1. Requisitos de información
 
@@ -266,7 +249,7 @@ Como presidente quiero 	que los usuarios puedan realizar peticiones sobre el mat
 - Si soy un socio con una antigüedad superior a una semana e intento subir un archivo no me da error
 ##### R.N.06. Medidas para la moderación
 
-- Como administrador quiero que los usuarios suspendidos no puedan subir ni descargar archivos para mantener la calidad del contenido de la aplicación, sin impedir el estudio de los usuarios y como aliciente al uso correcto de la aplicación
+- Como administrador quiero que los usuarios suspendidos no puedan subir ni descargar archivos para mantener la calidad de los archivos de la aplicación, sin impedir el estudio de los usuarios y como aliciente al uso correcto de la aplicación
 
 **Prueba de aceptación**
 
@@ -274,17 +257,17 @@ Como presidente quiero 	que los usuarios puedan realizar peticiones sobre el mat
 - Si estoy en una cuenta suspendida he intento subir o descargar archivos me da error
 ##### R.N.07. Preservación de material
 
-- Como presidente quiero que las cuentas de los usuarios puedan ser eliminadas permanentamente sin afectar a los archivos que hayan subido previamente, apareciendo en estos el autor como [borrado] para poder mantener un ambiente activo dentro de la aplicación sin eliminar contenido ya presente
+- Como presidente quiero que las cuentas de los usuarios puedan ser eliminadas permanentamente sin afectar a los archivos que hayan subido previamente, apareciendo en estos el autor como [borrado] para poder mantener un ambiente activo dentro de la aplicación sin eliminar archivos ya presentes
 
 **Prueba de aceptación**
 
 - La cuenta de un usuario es eliminada
 - Intento iniciar sesión a esa cuenta y me da error
-- El contenido subido por esa cuenta sigue disponible
-- El autor del contenido subido por este usuario aparece como [borrado]
-##### R.N.08. Protección sobre derechos propios
+- El archivo subido por esa cuenta sigue disponible
+- El autor del archivo subido por este usuario aparece como [borrado]
+##### R.N.08. Protección sobre permisos propios
 
-- Como técnico quiero que los usuarios no tengan acceso o derecho de manipulación de ningunos de sus permisos propios, para mantener la estabilidad de la jerarquía de permisos
+- Como técnico quiero que los usuarios no tengan acceso o permiso de manipulación de ningunos de sus permisos propios, para mantener la estabilidad de la jerarquía de permisos
 
 **Prueba de aceptación**
 
