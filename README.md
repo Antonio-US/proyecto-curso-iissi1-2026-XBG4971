@@ -44,10 +44,12 @@ Organización presidida actualmente por nuestra clienta y sobre la que se va a a
 Persona afiliada a la asociación a la que se presta servicio.
 #### Mentorado:
 Consiste en el asesoramiento a alguien de forma didáctica en alguna materia o ámbito.
-#### Verificacion:
-Distintivo de un archivo que muestra que un usuario ha revisado el documento antes de mostrarlo como público.
-#### Publicado:
-Indica si un archivo subido es visible para usuarios socios o no.
+#### Verificado:
+Estado de un archivo que muestra que un administrador ha revisado el documento antes de mostrarlo como público.
+#### Aceptado:
+Indica cuando un archivo ha sido revisado por un administrador y bajo su criterio este es apto para ser verificado.
+#### Rechazado:
+Indica, incluyendo la razón, cuando un archivo ha sido revisado por un administrador y bajo su criterio este no es apto para ser verificado.
 #### Permisos:
 ##### de Administración:
 Permiso que habilita a un usuario para realizar las funciones de un administrador.
@@ -95,7 +97,7 @@ Da la capacidad de eliminar cuentas de usuario.
 
 ### 4.1. Requisitos funcionales
 #### R.F.01. Registro de usuarios: 
-Como administrador, quiero crear una cuenta de usuario entregando los datos personales que la aplicación les pida, para que Nox pueda identificar los usuarios que accedan al sistema. 
+Como administrador, quiero crear una cuenta de socio entregando los datos personales que la aplicación les pida, para que Nox pueda identificar los usuarios que accedan al sistema. 
 
 #### R.F.02. Login de usuarios: 
 Como presidente, quiero que Nox permita realizar inicio y cierre de sesión aplicando un método de autenticación para que los usuarios puedan identificarse. 
@@ -127,8 +129,8 @@ Como usuario, quiero que los archivos puedan descargarse a mi elección contabil
 #### R.F.11. Valoración de archivos: 
 Como usuario, quiero poder calificar la utilidad de cada archivo mediante un sistema de calificación basado en una puntuación y una reseña, para informar u opinar sobre un archivo. 
 
-#### R.F.16. Listado de usuarios: 
-Como administrador, quiero gestionar las cuentas de los socios, para mantener el control de acceso a Nox mediante un panel de administrador donde se pueda añadir, editar y eliminar cuentas de ususario así como nivel de permisos, permisos de descargas de archivos... etc. 
+#### R.F.16. Listado de usuarios: **MEEEEEEHHHHHH: Esto no sería la RN 16?**
+Como administrador, quiero gestionar las cuentas de los socios, para mantener el control de acceso a Nox mediante un panel de administrador donde se pueda editar y eliminar cuentas de usuario así como nivel de permisos, permisos de descargas de archivos... etc.
 
 #### R.F.17. Suspensión y restauración del acceso: 
 Como administrador, quiero poder suspender las cuentas a los socios en caso de incumplir la normativa así como la posibilidad de restaurarlas posteriormente, para poder permitir de nuevo la visualización de los archivos de Nox. 
@@ -141,7 +143,7 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
 
 #### 4.1.1. Requisitos de información
 
-##### R.I.01. Información visible de los archivos
+##### R.I.01. Información de los archivos
 
 - Como socio quiero poder acceder a la siguiente información de cada archivo:
     - Autor
@@ -159,41 +161,32 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
         - Titulación
         - Año de la carrera
 
-##### R.I.02. Información visible de las cuentas de los usuarios
+##### R.I.02. Información de las cuentas de los usuarios
 
 - Como usuario quiero poder acceder a la siguiente información de las cuentas:
     - Nombre de usuario
     - Contraseña
     - Rol
-    - Archivos, que debe de contar con:
+    - Nombre
+	- Apellidos
+	- Nº de socio
+	- Teléfono
+	- Dirección
+	- Correo
+    - Archivos, que debe de contar con: **MEEEEEEEHHHHHH: wtf**
         - Archivo
-    - Información personal, que debe constar de:
-        - Nombre
-        - Apellidos
-        - Nº de socio
-        - Teléfono
-        - Dirección
-        - Correo
     - Permisos, que a su vez consta de:
-	    - Permiso de descarga
-        - Permiso de subida
-        - Permiso eliminación
-        - Permiso administrador
-        - Permiso de verificación
-        - Permiso de registro
-        - Permiso de uso de cuenta
-
-##### R.I.03. Información visible de las mentorías
+		- Nombre
+    	- Concedido
+		- Fecha
+##### R.I.03. Información de las mentorías
 
 - Como socio quiero poder acceder a la siguiente información de las mentorías:
-	- Mentor
-	- Mentorado
-	- Asignatura
-	- Archivos
     - Fecha de inicio
+    - Fecha de fin
 
 
-##### R.I.04. Información visible de las peticiones
+##### R.I.04. Información de las peticiones
 
 - Como socio quiero poder acceder a la siguiente información de las peticiones:
 	- Usuario
@@ -205,15 +198,25 @@ Como usuario quiero poder realizar peticiones sobre un archivos concreto demanda
 	- Archivo
 
 #### 4.1.2. Reglas de negocio
-##### R.N.01. Criterio de validación de material
+##### R.N.01. Criterio de verificación de material
 
-- Como presidente de la asociación quiero que los archivos verificados solo reciban este criterio tras haber sido revisados por al menos dos administradores distintos para asegurar la diversidad de opinion en los archivos
+- Como presidente quiero que los archivos verificados solo reciban este criterio tras haber sido revisados y aceptados por una mayoría de al menos administradores distintos para asegurar la diversidad de opinion en los archivos.
+
+**Prueba de aceptación**
+
+- Cuando un archivo es revisado por un administrador no aparece como verificado
+- Cuando un archivo es revisado por cuatro administradores, aceptado por tres, rechazado por uno, aparece como verificado
+- Cuando un archivo es revisado por un segundo administrador aparece como verificado
+- Cualquier revisión posterior no modifica su estado de verificado
+
+
 
 **Prueba de aceptación**
 
 - Cuando un archivo es revisado por un administrador no aparece como verificado
 - Cuando un archivo es revisado por un segundo administrador aparece como verificado
 - Cualquier revision posterior no modifica su estado de verificado
+
 
 ##### R.N.02. Organización de acceso a aplicación
 
