@@ -458,7 +458,79 @@ En la vista 1 tenemos dos usuarios, uno socio y otro administrador, ambos tenien
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+Usuarios(numSocio, nombreUsuario, contraseña, fechaAntigüedad, rol:rolUsuario, nombre, apellidos, teléfono, dirección, correo)\
+PK(numSocio)\
+AK(correo)\
+AK(teléfono)
+
+ListaPermisos(listaPermisosId, fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario)\
+PK(listaPermisosId)\
+FK(usuario)/Usuarios
+
+Asignaturas(asignaturasId, nombreAsignatura, titulacion, anoCarrera)\
+PK(asignaturasId)
+
+Archivos(archivosId, fechaSubida, formato, direccionArchivo, tamaño, numDescargas, verificado, asignaturasId, subidor, editor, revisor)\
+PK(archivosId)\
+FK(asignaturasId)/Asignaturas\
+FK(subidor)/Usuarios\
+FK(editor)/Usuarios\
+FK(revisor)/Usuarios
+
+Rechazos(razón, rechazosId, numSocio, archivosId)\
+PK(rechazosId)\
+FK (numSocio)/Usuarios\
+FK(archivosId)/Archivos\
+AK(numSocio, archivosId)
+
+Mentorías(mentoríasId, fechaFin, fechaInicio, asignaturasId, usuarioMentor, usuarioMentorado, )\
+PK(mentoríasId)\
+FK(asignaturasId)/Asignaturas\
+FK(usuarioMentor)/Usuarios\
+FK(usuarioMentorado)/Usuarios
+
+
+ArchivosMentorias(archivosMentoriasId, archivosId, mentoriasId)\
+PK(archivosMentoriasId)\
+FK(archivosId)/Archivos\
+FK(mentoriasId)/Mentorias\
+AK(archivosId, mentoriasId)
+
+
+
+Valoraciones(valoracionesId, puntuacion, reseña, respuestaAdministrador, numSocio, descargador, respondedor, archivosId)\
+PK(valoracionesId)\
+Fk(descargador)/Usuarios\
+FK(respondedor)/Usuarios\
+FK(archivosId)/Archivos\
+AK(descargador, respondedor, archivosId)
+
+UsuariosUsuarios(usuariosUsuariosId, editor, editado)\
+PK(usuariosUsuariosId)\
+FK(editor)/Usuarios\
+FK(editado)/Usuarios\
+AK(editor, editado)
+
+ListaPermisosUsuarios(listaPermisosUsuariosId, numSocio, listaPermisosId)\
+PK(listaPermisosUsuariosId)\
+FK(numSocio)/Usuarios\
+FK(listaPermisosId)/ListaPermisos\
+AK(numSocio, listaPermisosId)
+
+
+Peticiones(peticionesId, asunto, mensajeUsuario, formato, leido, respuestaAdministrador, cumplida, peticionador, archivosId)\
+PK(peticionesId)\
+FK(peticionador)/Usuarios\
+FK(archivosId)/Archivos\
+FK(asignaturasId)/Asignaturas
+
+UsuariosPeticiones(usuariosPeticionesId, numSocio, peticionesId)\
+PK(usuariosPeticionesId)\
+FK(numSocio)/Usuarios\
+FK(peticionesId)/Peticiones\
+AK(numSocio, peticionesId)
+
+
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
