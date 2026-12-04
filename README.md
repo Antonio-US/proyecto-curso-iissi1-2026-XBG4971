@@ -140,26 +140,48 @@ Como presidente quiero que queden registradas todas las mentorías en realizaci�
 
 #### R.F.20. Petición de archivos: 
 Como usuario quiero poder realizar peticiones sobre un archivos concreto demandado siendo los administradores los responsables de satisfacer las peticiones para complementar los servicios ofrecidos por la aplicación.
-
+#### R.F: Consulta de datos de socio
+Como administrador quiero poder consultar el perfil de  un socio viendo su información personal, número de socio y nombre de usuario para mantener un registro actualizado y correcto de los datos de los socios.
+#### R.F: Consulta de datos de Administrador
+Como presidente quiero poder consultar el perfil de un administrador o socio viendo su información personal, número de socio y nombre de usuario para mantener un registro actualizado y correcto de los administradores del sistema.
+#### R.F: Creación de Mentorías
+Como administrador quiero crear una mentoría entre dos usuarios del sistema registrando la fecha en la que comienza para mantener constancia de las mentorías realizadas.
+#### R.F: Listado de Mentorías
+Como administrador quiero consultar el registro de mentorías, filtrando una búsqueda por el estado de una mentoría, para acceder fácilmente a su información.
+#### R.F: Edición de Mentorías
+Como administrador quiero poder editar la información de una mentoría para poder actualizar datos del registro fácilmente.
+#### R.F: Consulta de Peticiones
+Como administrador quiero poder ver las peticiones hechas por usuarios para valorar las necesidades de los mismos.
+#### R.F: Edición de Peticiones
+Como administrador quiero editar los datos de una petición referentes a el cumplimiento de la misma para aclarar al usuario cuando una petición ha sido leída o cumplida.
+#### R.F: Creación de Asignaturas
+Como administrador quiero crear asignaturas en el sistema para facilitar la búsqueda de archivos relacionados con éstas.
+#### R.F: Edición de Asignaturas
+Como administrador quiero editar las características de una asignatura o borrarla para mantener unos datos actualizados que no comprometan el servicio de la aplicación.
+#### R.F: Visualización de Valoraciones
+Como Usuario quiero poder ver la opinión de otros usuarios respecto a los archivos para tener conocimiento de la utilidad o calidad de un archivo.
 RF que hay que hacer
-administrador consulta informacion personal socios.
-presidente consulta informacion personal administradores 
-presidente consulta informacion personal socios.
-administrador crea mentoría
-administrador consulta mentoría
-administrador edita mentoría
-administrador consulta peticion
-administrador edita peticion
-administrador crea asignatura
-administrador elimina asignatura
-administrador edita asignatura
-usuarios consultan valoraciones
+administrador consulta informacion personal socios. X
+presidente consulta informacion personal administradores X
+presidente consulta informacion personal socios. ... creo que no procede
+administrador crea mentoríaX
+administrador consulta mentoríaX
+administrador edita mentoría X
+administrador consulta peticion X
+administrador edita peticion X
+administrador crea asignatura X
+administrador elimina asignatura X
+administrador edita asignatura X
+usuarios consultan valoraciones X
 
 RN que hay que hacer
 si se elimina una asignatura en los archivos de esa asignatura aparece [borrada]
 tras cumplirse una peticion se elimina pasada un mes
 un mes tras leerse una petición, si no ha sido cumplida, se elimina
 administrador edita valoracion
+RI  que hay que cambiar
+poner un atributo en archivo que sea tipo
+poner un atributo en mentoria que sea estado
 #### 4.1.1. Requisitos de información
 
 ##### R.I.01. Información de los archivos
@@ -215,6 +237,7 @@ administrador edita valoracion
 	- Leído
 	- Cumplida
     - fechaEdición
+    - fecha????
 	- Archivo
 
 #### 4.1.2. Reglas de negocio
