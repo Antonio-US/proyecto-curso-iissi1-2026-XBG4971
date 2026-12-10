@@ -9,20 +9,7 @@
 
 ## 1. Introducción al problema
 
-Nuestro equipo se pone a disposición de la clienta Nadia Coronel Correa, quien preside una asociación estudiantil centrada en ámbitos académicos, por
-lo que nuestro proyecto consistirá en proveer de un servicio de acceso a material de
-estudio, archivos realizados por estudiantes etc… .
-En términos generales, la clienta solicita una aplicación que recoja archivos y material de
-estudio organizados en distintos repositorios para ponerlos al servicio de unos usuarios, que
-a su vez son socios de la asociación a la que se presta este proyecto. La aplicación
-distingue entre usuario corriente y usuario administrador. Un usuario corriente tiene que
-tener la posibilidad tanto de donar sus documentos de cualquier ámbito estudiantil
-pudiendo clasificarlo por sus características (grado universitario, curso… ) como de acceder
-y descargar otros archivos de la aplicación.
-Por otro lado se distingue un usuario
-administrador perteneciente a la junta directiva de la asociación, un perfil con la capacidad
-de realizar todas las acciones de un usuario común y de aprobar o denegar documentos
-subidos por los estudiantes con el fin de verificar la validez de los mismos.
+Nuestro equipo se pone a disposición de la clienta Nadia Coronel Correa presidenta de la asociación estudiantil ASTRA. Nuestra aplicación se centra en proveer de un servicio para compartir, pedir y acceder a archivos  y gestionar mentorías entre estudiantes.
 
 Versión extendida de la introducción al problema: [Acta de primera entrevista](Acta%20de%20primera%20entrevista.md)
 
@@ -32,16 +19,11 @@ Versión extendida de la introducción al problema: [Acta de primera entrevista]
 Nombre propio del proyecto/servicio solicitado por la clienta.
 #### Archivos:
 Documento de carácter didáctico elaborado por personas basado en los conocimientos de ciertas áreas del ámbito que se desea estudiar.
-#### Usuario:
-Persona autorizada a participar dentro de la actividad que se realiza en la aplicación/servicio solicitado por la clienta. Se considera persona “autorizada” a aquella que sea miembro de la asociación.
 #### Propietario:
 Persona que ha subido un archivo a la aplicación, concretamente su nombre de usuario.
 #### Información personal:
 Se entiende por información personal datos tales como el nombre, apellido, número de teléfono, correo electrónico y dirección entre otros, pero se excluyen nombre de usuario y contraseña.
-#### Asociación:
-Organización presidida actualmente por nuestra clienta y sobre la que se va a aplicar nuestro servicio.
-#### Socio / Miembro:
-Persona afiliada a la asociación a la que se presta servicio.
+
 #### Mentorado:
 Consiste en el asesoramiento a alguien de forma didáctica en alguna materia o ámbito.
 #### Verificado:
