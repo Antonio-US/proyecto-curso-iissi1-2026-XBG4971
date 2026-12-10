@@ -331,7 +331,7 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 - Al cumplir una petición al mes siguiente la petición no está en el sistema.
   
 ##### R.N 10. Borrado de peticiones leídas
-- Como administrador, quiero que tras leer una petición se borre al pasar dos mes de la lectura para regular aquellas peticiones que no deban atenderse.
+- Como administrador, quiero que tras leer una petición se borre al pasar dos meses de la lectura para regular aquellas peticiones que no deban atenderse.
   
 **Prueba de aceptación**
 
