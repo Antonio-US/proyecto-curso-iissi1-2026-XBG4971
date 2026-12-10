@@ -177,19 +177,19 @@ Como administrador quiero poder borrar o editar las valoraciones pudiendo respon
 #### R.F 28. Borrado de Valoraciones
 Como administrador quiero poder eliminar valoraciones que no cumplan las normas de convivencia de la aplicación para mantener una asistencia a los usuarios correcta.
 
-#### R.F. Petición de archivos: 
+#### R.F 29. Petición de archivos: 
 Como usuario quiero poder realizar peticiones sobre un archivos concreto demandado siendo los administradores los responsables de satisfacer las peticiones para complementar los servicios ofrecidos por la aplicación.
 
-#### R.F Consulta de Peticiones
+#### R.F 30. Consulta de Peticiones
 Como administrador quiero poder ver las peticiones hechas por usuarios para valorar las necesidades de los mismos.
 
-#### R.F Edición de Peticiones
+#### R.F 31. Edición de Peticiones
 Como administrador quiero editar los datos de una petición referentes a el cumplimiento de la misma para aclarar al usuario cuando una petición ha sido leída o cumplida.
 
-#### R.F Rechazo de archivos subidos
+#### R.F 32. Rechazo de archivos subidos
 Como administrador quiero redactar un rechazo justificado sobre un archivo que no deba publicarse para mantener la calidad de los archivos.
 
-#### R.F Consulta de rechazos
+#### R.F 33. Consulta de rechazos
 Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicación para conocer fallos sobre mi archivo.
 
 #### 4.1.1. Requisitos de información
