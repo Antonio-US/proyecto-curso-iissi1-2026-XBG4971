@@ -355,18 +355,6 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 ![](Vista2.png)
 
-#### Vista 3
-
-![](Vista3.png)
-
-#### Vista 4
-
-![](Vista4.png)
-
-#### Vista 5
-
-![](Vista5.png)
-
 ### 5.2. Escenarios de prueba
 
 - con descripción textual y diagrama de objetos UML.
