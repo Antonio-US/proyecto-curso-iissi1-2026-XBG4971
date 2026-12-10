@@ -113,7 +113,7 @@ Como presidente, quiero eliminar un administrador o socio del sistema si no se c
 Como administrador quiero editar la información personal de un usuario además de su nombre de usuario y numero de socio para actualizar la información de los usuarios.
 
 #### R.F 06. Login de usuarios: 
-Como presidente, quiero que Nox permita realizar inicio y cierre de sesión aplicando un método de autenticación para que los usuarios puedan identificarse. 
+Como presidente, quiero que Nox permita realizar inicio y cierre de sesión aplicando un método de autenticación para que los usuarios puedan identificarse usando su nombre de usuario y contraseña. 
 
 #### R.F 07. Subida de archivos: 
 Como usuario, quiero tener la capacidad de subir mis archivos, para quedar a disposicion de los administradores antes de que sean revisados. 
@@ -146,10 +146,10 @@ Como administrador quiero consultar el registro de mentorías, filtrando una bú
 Como administrador quiero poder editar la información de una mentoría para poder actualizar datos del registro fácilmente.
 
 #### R.F 18 Gestión de roles y permisos de socios: 
-Como administrador, quiero establecer permisos distintos para gestionar y controlar las funciones que cada socio pueda desempeñar.
+Como administrador, quiero establecer permisos distintos sustituyéndolos por los permisos anteriores a estos para gestionar y controlar las funciones que cada socio pueda desempeñar.
 
 #### R.F 19.Gestión de roles y permisos de administradores: 
-Como presidente quiero establecer permisos distintos a los administradores para controlar las acciones que pueden realizar los administradores.
+Como presidente quiero establecer permisos distintos a los administradores sustituyéndolos por los permisos anteriores a estos para controlar las acciones que pueden realizar los administradores.
 
 #### R.F 20. Consulta de Permisos de socios: 
 Como administrador quiero consultar las acciones permitidas por un socio para tener constancia de los derechos de los socios.
@@ -207,6 +207,7 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 	    - Puntuación 
 	    - Reseña
 	    - Respuesta de administrador
+        - fecha valoración
     - Verificación
     - Asignatura, que debe poseer la información:
         - Nombre de la asignatura
@@ -259,25 +260,17 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 
 #### 4.1.2. Reglas de negocio
-##### R.N.01. Criterio de verificación de material
 
-- Como presidente quiero que los archivos verificados solo reciban este criterio tras haber sido revisados y aceptados por una mayoría de al menos administradores distintos para asegurar la diversidad de opinion en los archivos.
+##### R.N 01. Criterio de verificación de material
 
-**Prueba de aceptación**
-
-- Cuando un archivo es revisado por cuatro administradores, aceptado por tres, rechazado por uno, aparece como verificado
-
-
-##### R.N.04. Inicio de sesión
-
-- Como presidente quiero que los usuarios deban iniciar sesión a la aplicación mediante la información de su perfil (nombre de usuario y contraseña) para facilitar su acceso a la aplicación.
+- Como presidente quiero que los archivos verificados solo reciban este criterio tras haber sido revisados y aceptados por una mayoría de al menos 2 administradores distintos para asegurar la diversidad de opinion en los archivos.
 
 **Prueba de aceptación**
 
-- Al intentar iniciar sesión debo introducir mi nombrede usuario y contraseña
-- Si no introduzco mi nombre de usuario y contraseña correctamente no puedo iniciar sesión
+- Cuando un archivo es revisado por cuatro administradores, aceptado por tres, rechazado por uno, aparece como verificado.
+
   
-##### R.N.05. Control sobre socios
+##### R.N 02. Control sobre socios
 
 - Como presidente quiero que solo puedan subir archivos los socios con antigüedad superior a una semana para asegurar el completo conocimiento de la normativa de la asociación por parte de los socios
 
@@ -285,49 +278,16 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 - Si soy un socio con una antigüedad menor a una semana e intento subir un archivo me da error
 - Si soy un socio con una antigüedad superior a una semana e intento subir un archivo no me da error
-  
-##### R.N.06. Moderación de usuarios
 
-- Como administrador quiero que los socios suspendidos no puedan subir ni descargar archivos para mantener la calidad de los archivos de la aplicación, sin impedir el estudio de los usuarios y como aliciente al uso correcto de la aplicación
-
-**Prueba de aceptación**
-
-- Como administrador puedo suspender a usuarios
-- Si estoy en una cuenta suspendida he intento subir o descargar archivos me da error
-  
-##### R.N.07. Preservación de material
-
-- Como presidente quiero que las cuentas de los usuarios puedan ser eliminadas permanentamente, para mantener datos actualizados sobre los usuarios activos.
-**Prueba de aceptación**
-  
-- La cuenta de un usuario es eliminada
-- Intento iniciar sesión a esa cuenta y me da error
-
-##### R.N.08. Archivos sin propietario
-- Como usuario quiero que al consultar un archivo cuyo propietario ha sido borrado del sistema aparezca dicho propietario como [borrado para poder mantener un ambiente activo dentro de la aplicación sin eliminar archivos ya presentes
+##### R.N 03. Archivos sin propietario
+- Como usuario quiero que al consultar un archivo cuyo propietario ha sido borrado del sistema aparezca dicho propietario como \[borrado\] para poder mantener un ambiente activo dentro de la aplicación sin eliminar archivos ya presentes
 
 **Prueba de aceptación**
 - La cuenta de un usuario es eliminada
 - El archivo subido por esa cuenta sigue disponible
-- El autor del archivo subido por este usuario aparece como [borrado]
-##### R.N.08. Protección sobre permisos propios
+- El autor del archivo subido por este usuario aparece como \[borrado\]
 
-- Como técnico quiero que los usuarios no tengan acceso o permiso de manipulación de ningunos de sus permisos propios, para mantener la estabilidad de la jerarquía de permisos
-
-**Prueba de aceptación**
-
-- Si soy socio no puedo ver o editar mis propios permisos
-- Si soy administrador no puedo ver o editar mis propios permisos pero si ver y editar los de los socios
-- Si soy presidente o técnico no puedo ver o editar mis propios permisos pero si ver y editar los de los administradores y socios
-##### R.N.09. Gestión de roles y privilegios
-
-- Como presidente quiero tener la capacidad de poder eliminar los permisos de los administradores en caso de mala conducta y rebajarlos al rol de socio, para poder mantener la correcta administración de la aplicación
-
-**Prueba de aceptación**
-
-- Como presidente puedo modificar el permiso de administración de los administradores 
-- Como administrador mis permisos pueden ser rebajados a los de socio
-##### R.N.10. Renovación de usuarios
+##### R.N 04. Renovación de usuarios
 
 - Como administrador quiero que todas las cuentas de socios sean automáticamente suspendidas en septiembre de cada año y los administradores tengan que reactivarlas, para mantener la aplicación acorde a la renovación de miembros de la asociación ASTRA.
 
@@ -336,7 +296,8 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 - Llegado septiembre todas las cuentas de socios son suspendidas
 - Como socio si intento subir o descargar archivos me da error
 - Como administrador, presidente o técnico no me veo afectado
-##### R.N.11. Control de calidad y utilidad
+
+##### R.N 05. Control de calidad y utilidad
 
 - Como presidente quiero que los archivos de cursos anteriores sean eliminados si no superan 10 descargas o presentan más de cierta puntuación, para mantener solo los archivos realmente útiles
 
@@ -347,15 +308,23 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 - Si el archivo no supera cierto numero de descargas es eliminado al comienzo del próximo curso
 - Si el archivo no supera cierta puntuación  es eliminado al comienzo del próximo curso
 
-##### R.N.09. Gestión de roles y privilegios
-- Como presidente quiero que todos los registros de numero de descargas de los archivos verificados vuelvan a 0 al comienzo de cada curso (mes de septiembre)
+##### R.N 06. Actualización de Archivos
+- Como presidente quiero que todos los registros de numero de descargas de los archivos verificados vuelvan a 0 y la valoración media (media de las puntuaciones de la valoraciones) vuelva a 0 al comienzo de cada curso (mes de septiembre)
 
 **Prueba de aceptación**
 - un archivo tiene 12 descargas
 - al curso siguiente el numero de descargas de el archivo pasa a 0
 
 
-##### R.N.12. Control sobre el formato de los archivos
+##### R.N 07. Actualización de Archivos
+- Como presidente quiero que todas las valoraciones con antigüedad superior a dos años se eliminen a la llegada del siguiente curso académico para mantener opciones actualizadas sobre los archivos.
+
+**Prueba de aceptación**
+- Una valoración se escribió hace un mes, sigue en el sistema
+- Una valoración se escribió hace 2 años, al llegar septiembre del siguiente curso, se elimina del sistema.
+
+
+##### R.N 08. Control sobre el formato de los archivos
 - Como administrador quiero que los archivos que se suban a la aplicación tengan un tamaño límite de 50 MB y sean del tipo .pdf, .png, .jpg, .zip y extensiones propias de lenguajes de programación, para mantener el correcto funcionamiento e interacción con los usuarios.
 
 **Prueba de aceptación**
@@ -363,60 +332,20 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 - Intento subir un archivo de más de 50 MB, me da error.
 - Intento subir un archivo que no sea de las extensiones mencionadas, me da error.
 - En caso contrario puedo subir el archivo.
-- 
-##### R.N.13. Permisos de edición de los socios
 
-- Como socio debo poder editar toda la información sobre mi cuenta salvo los permisos, la asignatura y formato de mis archivos y de mis peticiones junto con el mensaje de usuario en esa última. También debo poder editar la valoración de los archivos ajenos, todo esto para poder hacer correcto uso de la aplicación 
-(esto es una rf de usuarios edita info, rn usuarios no edita sus archivos, rf usuario crea valoraciones  ) MEH
-**Prueba de aceptación**
-
-- Cuando soy socio e intento editar la información sobre mi cuenta, asignatura y formato de mis archivos y valoración de los ajenos, mis peticiones o el mensaje de usuario de estas, no me da error
-- Si soy socio e intento editar cualquier otra cosa me da error
-- 
-##### R.N.14. Permisos de lectura de los socios
-
-- Como socio debo poder leer toda la información de un archivo y el nombre de usuario y archivos de otros usuarios. También debo poder ver toda la información que puedo editar para hacer correcto uso de la aplicación 
-
-**Prueba de aceptación**
-
-- Cuando soy socio e intento leer la información sobre todos los archivos, el nombre y archivos de otros usuarios o cualquier otra información que puedo editar no me da error 
-- Si soy socio e intento leer cualquier otra cosa me da error
-##### R.N.15. Permisos de edición y lectura de los administradores
-
-- Como administrador debo poder editar y leer toda la información sobre archivos, peticiones, mentorías y mi cuenta salvo los permisos. También debo poder editar y leer el nombre y permisos de todos los socios, salvo permiso de administración y eliminación, todo esto para cumplir correctamente mi función de administrador. 
-
-**Prueba de aceptación**
-
-- Cuando soy administrador e intento editar o leer la información sobre mi cuenta, todos los archivos, peticiones, mentorías o el nombre, información personal y permisos de todos los socios, salvo permiso de administración y eliminación no me da error 
-- Si soy administrador e intento editar o leer cualquier otra cosa me da error
+##### R.N 09. Borrado de peticiones cumplidas
+- Como administrador, quiero que al cumplir una petición ésta sea eliminada pasado un mes del cumplimiento para mantener un registro limpio de las peticiones de los usuarios.
   
-##### R.N.16. Permisos de edición del presidente/técnicos
-
--  Como presidente/técnico debo poder editar y leer toda la información sobre archivos, peticiones, mentorías y mi cuenta salvo los permisos. También debo poder editar y leer el nombre, información personal y permisos de todos los socios y administradores, todo esto para cumplir correctamente mi función de presidente/técnico   
-
 **Prueba de aceptación**
-
-- Cuando soy presidente/técnico e intento editar o leer la información sobre mi cuenta, todos los archivos, peticiones, mentorías o el nombre, información personal y permisos de todos los socios y administradores no me da error 
-- Si soy presidente/técnico e intento editar o leer cualquier otra cosa me da error
-##### R.N.17. Edición de archivos no verificados
-- Como usuario quiero poder editar/eliminar mis archivos subidos antes de que sean verificados.
-
-**Prueba de aceptación**
-- Yo he subido un archivo que no está verificado y lo edito a posteriori.
-- Yo soy autor de un archivo subido y verificado, intento cambiarlo y me da error.
-##### R.N. Archivos de asignaturas borradas
-- Como usuario quiero que al acceder a un archivo cuya asignatura no existe en el sistema, la asignatura salga como [borrado] en el archivo.
-**Prueba de aceptación**
-- Consulto un archivo perteneciente a una asignatura del sistema, y la información del archivo me dice a qué asignatura pertenece
-- Consulto un archivo cuya asignatura ha sido borrada del sistema por tanto no pertenece a una asignatura y la información de esta me dice [borrado]
-##### R.N. Borrado de peticiones cumplidas
-- Como administrador, quiero que al cumplir una petición ésta sea eliminada pasado un mes del cumplimiento.
-**Prueba de aceptación**
+  
 - Tras cumplir una petición la petición continúa en el sistema al día siguiente.
 - Al cumplir una petición al mes siguiente la petición no está en el sistema.
-##### R.N. Borrado de peticiones leídas
+  
+##### R.N 10. Borrado de peticiones leídas
 - Como administrador, quiero que tras leer una petición se borre al pasar dos mes de la lectura para regular aquellas peticiones que no deban atenderse.
+  
 **Prueba de aceptación**
+
 - Tras leer una petición la petición continúa en el sistema al día siguiente.
 - Al leer una petición y no cumplirla en un plazo de dos meses la petición no está en el sistema.
 
