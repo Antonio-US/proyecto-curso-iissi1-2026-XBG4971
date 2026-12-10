@@ -96,92 +96,73 @@ Da la capacidad de eliminar cuentas de usuario.
 ## 4. Catálogo de requisitos
 
 ### 4.1. Requisitos funcionales
-#### R.F.01. Registro de usuarios: 
+#### R.F. Registro de usuarios: 
 Como administrador, quiero crear una cuenta de socio entregando los datos personales que la aplicación les pida, para que Nox pueda identificar los usuarios que accedan al sistema. 
 
-#### R.F.02. Login de usuarios: 
+#### R.F. Login de usuarios: 
 Como presidente, quiero que Nox permita realizar inicio y cierre de sesión aplicando un método de autenticación para que los usuarios puedan identificarse. 
 
-#### R.F.03. Gestión de roles y permisos: 
+#### R.F. Gestión de roles y permisos: 
 Como administrador, quiero establecer roles y permisos distintos para gestionar y controlar las funciones que cada socio pueda desempeñar.
 
-#### R.F.04. Subida de archivos: 
+#### R.F. Subida de archivos: 
 Como usuario, quiero tener la capacidad de subir mis archivos, para quedar a disposicion de los administradores antes de que sean revisados. 
 
-#### R.F.05. Revision de archivos: 
+#### R.F. Revision de archivos: 
 Como administrador, quiero poder revisar los archivos subidos, para que estén disponibles para el resto de usuarios. 
 
-#### R.F.06. Verificación de archivos: 
+#### R.F. Verificación de archivos: 
 Como administrador, quiero gestionar los archivos subidos verificando que cumplen la normativa vigente de ASTRA,rechazando justificadamente la verificación de un archivo, para mejorar la gestión de los archivos.
 
-#### R.F.07. Borrado de un archivo: 
+#### R.F. Borrado de un archivo: 
 Como socio, quiero poder borrar un archivo que haya subido antes de que este sea verificado, para poder subsanar errores que se hayan llegado a cometer.
 
-#### R.F.08. Retirada de archivo: 
+#### R.F. Retirada de archivo: 
 Como administrador, quiero retirar archivos que hayan sido subidos cuando se detecte el incumplimiento de la normativa o cualquier otra razón que justifique su retirada, para no tener archivos dentro de Nox que dañen la plataforma, en cualquier sentido. 
 
-#### R.F.09. Listado de archivos: 
-Como usuario, quiero poder listar los archivos que desee, filtrandolos por asignatura, carrera o curso, para poder encontrar mis archivos más rápidamente. 
+#### R.F. Listado de archivos: 
+Como usuario, quiero poder listar los archivos que desee, filtrandolos por asignatura, carrera, curso, o tipo para poder encontrar mis archivos más rápidamente. 
 
-#### R.F.10. Descarga de archivos: 
+#### R.F. Descarga de archivos: 
 Como usuario, quiero que los archivos puedan descargarse a mi elección contabilizando el número de descargas para cada archivo, para recabar datos de utilidad o fiabilidad entre otros.
 
-#### R.F.11. Valoración de archivos: 
+#### R.F. Valoración de archivos: 
 Como usuario, quiero poder calificar la utilidad de cada archivo mediante un sistema de calificación basado en una puntuación y una reseña, para informar u opinar sobre un archivo. 
 
-#### R.F.16. Listado de usuarios: **MEEEEEEHHHHHH: Esto no sería la RN 16?**
+#### R.F. Listado de usuarios: **MEEEEEEHHHHHH: Esto no sería la RN 16?**
 Como administrador, quiero gestionar las cuentas de los socios, para mantener el control de acceso a Nox mediante un panel de administrador donde se pueda editar y  cuentas de usuario así como nivel de permisos, permisos de descargas de archivos... etc.
 
-#### R.F.17. Suspensión y restauración del acceso: 
+#### R.F. Suspensión y restauración del acceso: 
 Como administrador, quiero poder suspender las cuentas a los socios en caso de incumplir la normativa así como la posibilidad de restaurarlas posteriormente, para poder permitir de nuevo la visualización de los archivos de Nox. 
 
-#### R.F.19. Registro de mentorías
+#### R.F. Registro de mentorías
 Como presidente quiero que queden registradas todas las mentorías en realización junto con la asigatura sobre la que trata y el material que utiliza para gestionar la información referente a las actividades de mentoría.
 
-#### R.F.20. Petición de archivos: 
+#### R.F. Petición de archivos: 
 Como usuario quiero poder realizar peticiones sobre un archivos concreto demandado siendo los administradores los responsables de satisfacer las peticiones para complementar los servicios ofrecidos por la aplicación.
-#### R.F: Consulta de datos de socio
-Como administrador quiero poder consultar el perfil de  un socio viendo su información personal, número de socio y nombre de usuario para mantener un registro actualizado y correcto de los datos de los socios.
-#### R.F: Consulta de datos de Administrador
+#### R.F. Consulta de datos de socio
+Como adminisstrador quiero poder consultar el perfil de  un socio viendo su información personal, número de socio y nombre de usuario para mantener un registro actualizado y correcto de los datos de los socios.
+#### R.F Consulta de datos de Administrador
 Como presidente quiero poder consultar el perfil de un administrador o socio viendo su información personal, número de socio y nombre de usuario para mantener un registro actualizado y correcto de los administradores del sistema.
-#### R.F: Creación de Mentorías
+#### R.F Creación de Mentorías
 Como administrador quiero crear una mentoría entre dos usuarios del sistema registrando la fecha en la que comienza para mantener constancia de las mentorías realizadas.
-#### R.F: Listado de Mentorías
+#### R.F Listado de Mentorías
 Como administrador quiero consultar el registro de mentorías, filtrando una búsqueda por el estado de una mentoría, para acceder fácilmente a su información.
-#### R.F: Edición de Mentorías
+#### R.F Edición de Mentorías
 Como administrador quiero poder editar la información de una mentoría para poder actualizar datos del registro fácilmente.
-#### R.F: Consulta de Peticiones
+#### R.F Consulta de Peticiones
 Como administrador quiero poder ver las peticiones hechas por usuarios para valorar las necesidades de los mismos.
-#### R.F: Edición de Peticiones
+#### R.F Edición de Peticiones
 Como administrador quiero editar los datos de una petición referentes a el cumplimiento de la misma para aclarar al usuario cuando una petición ha sido leída o cumplida.
-#### R.F: Creación de Asignaturas
+#### R.F Creación de Asignaturas
 Como administrador quiero crear asignaturas en el sistema para facilitar la búsqueda de archivos relacionados con éstas.
-#### R.F: Edición de Asignaturas
+#### R.F Edición de Asignaturas
 Como administrador quiero editar las características de una asignatura o borrarla para mantener unos datos actualizados que no comprometan el servicio de la aplicación.
-#### R.F: Visualización de Valoraciones
+#### R.F Visualización de Valoraciones
 Como Usuario quiero poder ver la opinión de otros usuarios respecto a los archivos para tener conocimiento de la utilidad o calidad de un archivo.
-RF que hay que hacer
-administrador consulta informacion personal socios. X
-presidente consulta informacion personal administradores X
-presidente consulta informacion personal socios. ... creo que no procede
-administrador crea mentoríaX
-administrador consulta mentoríaX
-administrador edita mentoría X
-administrador consulta peticion X
-administrador edita peticion X
-administrador crea asignatura X
-administrador elimina asignatura X
-administrador edita asignatura X
-usuarios consultan valoraciones X
+#### R.F Edición de Valoraciones
+Como administrador quiero poder editar las valoraciones pudiendo responder a los usuarios que las realicen para dejar constancia de las opiniones de los usuarios.
 
-RN que hay que hacer
-si se elimina una asignatura en los archivos de esa asignatura aparece [borrada]
-tras cumplirse una peticion se elimina pasada un mes
-un mes tras leerse una petición, si no ha sido cumplida, se elimina
-administrador edita valoracion
-RI  que hay que cambiar
-poner un atributo en archivo que sea tipo
-poner un atributo en mentoria que sea estado
 #### 4.1.1. Requisitos de información
 
 ##### R.I.01. Información de los archivos
@@ -192,6 +173,7 @@ poner un atributo en mentoria que sea estado
     - Formato
     - Dirección del archivo (enlace)
     - Nº de descargas
+    - Tipo
     - Valoración, que consta de:
 	    - Puntuación 
 	    - Reseña
@@ -225,6 +207,7 @@ poner un atributo en mentoria que sea estado
 - Como socio quiero poder acceder a la siguiente información de las mentorías:
     - Fecha de inicio
     - Fecha de fin
+    - Estado
 
 
 ##### R.I.04. Información de las peticiones
@@ -382,11 +365,27 @@ poner un atributo en mentoria que sea estado
 - Si soy presidente/técnico e intento editar o leer cualquier otra cosa me da error
 ##### R.N.17. Edición de archivos no verificados
 - Como usuario quiero poder editar/eliminar mis archivos subidos antes de que sean verificados.
-  
-**Prueba de aceptación**
 
+**Prueba de aceptación**
 - Yo he subido un archivo que no está verificado y lo edito a posteriori.
 - Yo soy autor de un archivo subido y verificado, intento cambiarlo y me da error.
+##### R.N. Archivos de asignaturas borradas
+- Como usuario quiero que al acceder a un archivo cuya asignatura no existe en el sistema, la asignatura salga como [borrado] en el archivo.
+**Prueba de aceptación**
+- Consulto un archivo perteneciente a una asignatura del sistema, y la información del archivo me dice a qué asignatura pertenece
+- Consulto un archivo cuya asignatura ha sido borrada del sistema por tanto no pertenece a una asignatura y la información de esta me dice [borrado]
+##### R.N. Borrado de peticiones cumplidas
+- Como administrador, quiero que al cumplir una petición ésta sea eliminada pasado un mes del cumplimiento.
+**Prueba de aceptación**
+- Tras cumplir una petición la petición continúa en el sistema al día siguiente.
+- Al cumplir una petición al mes siguiente la petición no está en el sistema.
+##### R.N. Borrado de peticiones leídas
+- Como administrador, quiero que tras leer una petición se borre al pasar dos mes de la lectura para regular aquellas peticiones que no deban atenderse.
+**Prueba de aceptación**
+- Tras leer una petición la petición continúa en el sistema al día siguiente.
+- Al leer una petición y no cumplirla en un plazo de dos meses la petición no está en el sistema.
+
+
 ## 5. Modelo conceptual
 
 ### 5.1. Diagramas de clases UML
