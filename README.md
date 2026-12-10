@@ -343,7 +343,7 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 ### 5.1. Diagramas de clases UML
 
-![](VistaModeladoConceptual.png)
+![](ModeladoConceptual.png)
 
 - con restricciones.
 
@@ -430,7 +430,7 @@ En la vista 1 tenemos dos usuarios, uno socio y otro administrador, ambos tenien
 
 ## 7. Modelo relacional en 3FN
 
-Usuarios(numSocio, nombreUsuario, contraseña, fechaAntigüedad, rol:rolUsuario, nombre, apellidos, teléfono, dirección, correo)\
+Usuarios(numSocio, nombreUsuario, contraseña, rol:rolUsuario, nombre, apellidos, teléfono, dirección, correo)\
 PK(numSocio)\
 AK(correo)\
 AK(teléfono)
@@ -442,7 +442,7 @@ FK(usuario)/Usuarios
 Asignaturas(asignaturasId, nombreAsignatura, titulacion, anoCarrera)\
 PK(asignaturasId)
 
-Archivos(archivosId, fechaSubida, formato, direccionArchivo, tamaño, numDescargas, verificado, asignaturasId, subidor, editor, revisor)\
+Archivos(archivosId, fechaSubida, formato:FormatoArchivo, direccionArchivo, tamaño, numDescargas, verificación, tipo, asignaturasId, subidor, editor, revisor)\
 PK(archivosId)\
 FK(asignaturasId)/Asignaturas\
 FK(subidor)/Usuarios\
@@ -455,7 +455,7 @@ FK (numSocio)/Usuarios\
 FK(archivosId)/Archivos\
 AK(numSocio, archivosId)
 
-Mentorías(mentoríasId, fechaFin, fechaInicio, asignaturasId, usuarioMentor, usuarioMentorado, )\
+Mentorías(mentoríasId, fechaFin, fechaInicio, asignaturasId, usuarioMentor, usuarioMentorado, estado:EstadoMentoria)\
 PK(mentoríasId)\
 FK(asignaturasId)/Asignaturas\
 FK(usuarioMentor)/Usuarios\
@@ -470,7 +470,7 @@ AK(archivosId, mentoriasId)
 
 
 
-Valoraciones(valoracionesId, puntuacion, reseña, respuestaAdministrador, numSocio, descargador, respondedor, archivosId)\
+Valoraciones(valoracionesId, puntuacion, reseña, respuestaAdministrador, fechaValoración, descargador, respondedor, archivosId)\
 PK(valoracionesId)\
 Fk(descargador)/Usuarios\
 FK(respondedor)/Usuarios\
@@ -490,9 +490,10 @@ FK(listaPermisosId)/ListaPermisos\
 AK(numSocio, listaPermisosId)
 
 
-Peticiones(peticionesId, asunto, mensajeUsuario, formato, leido, respuestaAdministrador, cumplida, peticionador, archivosId)\
+Peticiones(peticionesId, asunto, mensajeUsuario, formato:FormatoArchivo, leido, respuestaAdministrador, cumplida, peticionador,respondedor, archivosId, asignaturasId)\
 PK(peticionesId)\
 FK(peticionador)/Usuarios\
+FK(respondedor)/Usuarios\
 FK(archivosId)/Archivos\
 FK(asignaturasId)/Asignaturas
 
