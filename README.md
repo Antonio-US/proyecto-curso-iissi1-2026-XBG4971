@@ -96,72 +96,101 @@ Da la capacidad de eliminar cuentas de usuario.
 ## 4. Catálogo de requisitos
 
 ### 4.1. Requisitos funcionales
-#### R.F. Registro de usuarios: 
+
+#### R.F 01. Registro de usuarios: 
 Como administrador, quiero crear una cuenta de socio entregando los datos personales que la aplicación les pida, para que Nox pueda identificar los usuarios que accedan al sistema. 
 
-#### R.F. Login de usuarios: 
+#### R.F 02. Consulta datos de socios: 
+Como administrador, quiero consultar las cuentas de los socios mediante un listado de los usuarios del sistema, para mantener el control de acceso a Nox.
+
+#### R.F 03. Consulta de datos de Administrador
+Como presidente quiero poder consultar el perfil de un administrador o socio viendo su información personal, número de socio y nombre de usuario para mantener un registro actualizado y correcto de los administradores del sistema.
+
+#### R.F 04. Borrado de socios: 
+Como presidente, quiero eliminar un administrador o socio del sistema si no se cumplen los requisitos para el uso de la aplicación para actualizar el registro de usuarios.
+
+#### R.F 05. Edición de usuarios:
+Como administrador quiero editar la información personal de un usuario además de su nombre de usuario y numero de socio para actualizar la información de los usuarios.
+
+#### R.F 06. Login de usuarios: 
 Como presidente, quiero que Nox permita realizar inicio y cierre de sesión aplicando un método de autenticación para que los usuarios puedan identificarse. 
 
-#### R.F. Gestión de roles y permisos: 
-Como administrador, quiero establecer roles y permisos distintos para gestionar y controlar las funciones que cada socio pueda desempeñar.
-
-#### R.F. Subida de archivos: 
+#### R.F 07. Subida de archivos: 
 Como usuario, quiero tener la capacidad de subir mis archivos, para quedar a disposicion de los administradores antes de que sean revisados. 
 
-#### R.F. Revision de archivos: 
+#### R.F 08. Revision de archivos: 
 Como administrador, quiero poder revisar los archivos subidos, para que estén disponibles para el resto de usuarios. 
 
-#### R.F. Verificación de archivos: 
+#### R.F 09. Verificación de archivos: 
 Como administrador, quiero gestionar los archivos subidos verificando que cumplen la normativa vigente de ASTRA,rechazando justificadamente la verificación de un archivo, para mejorar la gestión de los archivos.
 
-#### R.F. Borrado de un archivo: 
-Como socio, quiero poder borrar un archivo que haya subido antes de que este sea verificado, para poder subsanar errores que se hayan llegado a cometer.
+#### R.F 10. Borrado de un archivo: 
+Como usuario, quiero poder borrar un archivo que haya subido antes de que este sea verificado, para poder subsanar errores que se hayan llegado a cometer.
 
-#### R.F. Retirada de archivo: 
+#### R.F 11. Retirada de archivo: 
 Como administrador, quiero retirar archivos que hayan sido subidos cuando se detecte el incumplimiento de la normativa o cualquier otra razón que justifique su retirada, para no tener archivos dentro de Nox que dañen la plataforma, en cualquier sentido. 
 
-#### R.F. Listado de archivos: 
+#### R.F 12. Listado de archivos: 
 Como usuario, quiero poder listar los archivos que desee, filtrandolos por asignatura, carrera, curso, o tipo para poder encontrar mis archivos más rápidamente. 
 
-#### R.F. Descarga de archivos: 
+#### R.F 13. Descarga de archivos: 
 Como usuario, quiero que los archivos puedan descargarse a mi elección contabilizando el número de descargas para cada archivo, para recabar datos de utilidad o fiabilidad entre otros.
 
-#### R.F. Valoración de archivos: 
+#### R.F 14. Creación de Mentorías
+Como administrador quiero crear una mentoría entre dos usuarios del sistema registrando la fecha en la que comienza, la asignatura sobre la que trata para mantener constancia de las mentorías realizadas.
+
+#### R.F 15. Listado de Mentorías
+Como administrador quiero consultar el registro de mentorías, filtrando una búsqueda por el estado de una mentoría, para acceder fácilmente a su información.
+
+#### R.F 16 Edición de Mentorías
+Como administrador quiero poder editar la información de una mentoría para poder actualizar datos del registro fácilmente.
+
+#### R.F 18 Gestión de roles y permisos de socios: 
+Como administrador, quiero establecer permisos distintos para gestionar y controlar las funciones que cada socio pueda desempeñar.
+
+#### R.F 19.Gestión de roles y permisos de administradores: 
+Como presidente quiero establecer permisos distintos a los administradores para controlar las acciones que pueden realizar los administradores.
+
+#### R.F 20. Consulta de Permisos de socios: 
+Como administrador quiero consultar las acciones permitidas por un socio para tener constancia de los derechos de los socios.
+
+#### R.F 21. Consulta de Permisos de socios: 
+Como presidente quiero consultar las acciones permitidas por un administrador para tener constancia de los derechos de los administradores.
+
+#### R.F 22. Creación de Asignaturas
+Como administrador quiero crear asignaturas en el sistema para facilitar la búsqueda de archivos relacionados con éstas.
+
+#### R.F 23. Edición de Asignaturas
+Como administrador quiero editar las características de una asignatura o borrarla para mantener unos datos actualizados que no comprometan el servicio de la aplicación.
+
+#### R.F 24. Consulta de Asignaturas
+Como Usuario quiero consultar las asignaturas que hay en el sistema para poder usar la información en la búsqueda de archivos.
+
+#### R.F 25. Valoración de archivos: 
 Como usuario, quiero poder calificar la utilidad de cada archivo mediante un sistema de calificación basado en una puntuación y una reseña, para informar u opinar sobre un archivo. 
 
-#### R.F. Listado de usuarios: **MEEEEEEHHHHHH: Esto no sería la RN 16?**
-Como administrador, quiero gestionar las cuentas de los socios, para mantener el control de acceso a Nox mediante un panel de administrador donde se pueda editar y  cuentas de usuario así como nivel de permisos, permisos de descargas de archivos... etc.
+#### R.F 26. Visualización de Valoraciones
+Como Usuario quiero poder ver la opinión de otros usuarios respecto a los archivos para tener conocimiento de la utilidad o calidad de un archivo.
 
-#### R.F. Suspensión y restauración del acceso: 
-Como administrador, quiero poder suspender las cuentas a los socios en caso de incumplir la normativa así como la posibilidad de restaurarlas posteriormente, para poder permitir de nuevo la visualización de los archivos de Nox. 
-
-#### R.F. Registro de mentorías
-Como presidente quiero que queden registradas todas las mentorías en realización junto con la asigatura sobre la que trata y el material que utiliza para gestionar la información referente a las actividades de mentoría.
+#### R.F 27. Edición de Valoraciones
+Como administrador quiero poder borrar o editar las valoraciones pudiendo responder a los usuarios que las realicen para dejar constancia de las opiniones de los usuarios.
+#### R.F 28. Borrado de Valoraciones
+Como administrador quiero poder eliminar valoraciones que no cumplan las normas de convivencia de la aplicación para mantener una asistencia a los usuarios correcta.
 
 #### R.F. Petición de archivos: 
 Como usuario quiero poder realizar peticiones sobre un archivos concreto demandado siendo los administradores los responsables de satisfacer las peticiones para complementar los servicios ofrecidos por la aplicación.
-#### R.F. Consulta de datos de socio
-Como adminisstrador quiero poder consultar el perfil de  un socio viendo su información personal, número de socio y nombre de usuario para mantener un registro actualizado y correcto de los datos de los socios.
-#### R.F Consulta de datos de Administrador
-Como presidente quiero poder consultar el perfil de un administrador o socio viendo su información personal, número de socio y nombre de usuario para mantener un registro actualizado y correcto de los administradores del sistema.
-#### R.F Creación de Mentorías
-Como administrador quiero crear una mentoría entre dos usuarios del sistema registrando la fecha en la que comienza para mantener constancia de las mentorías realizadas.
-#### R.F Listado de Mentorías
-Como administrador quiero consultar el registro de mentorías, filtrando una búsqueda por el estado de una mentoría, para acceder fácilmente a su información.
-#### R.F Edición de Mentorías
-Como administrador quiero poder editar la información de una mentoría para poder actualizar datos del registro fácilmente.
+
 #### R.F Consulta de Peticiones
 Como administrador quiero poder ver las peticiones hechas por usuarios para valorar las necesidades de los mismos.
+
 #### R.F Edición de Peticiones
 Como administrador quiero editar los datos de una petición referentes a el cumplimiento de la misma para aclarar al usuario cuando una petición ha sido leída o cumplida.
-#### R.F Creación de Asignaturas
-Como administrador quiero crear asignaturas en el sistema para facilitar la búsqueda de archivos relacionados con éstas.
-#### R.F Edición de Asignaturas
-Como administrador quiero editar las características de una asignatura o borrarla para mantener unos datos actualizados que no comprometan el servicio de la aplicación.
-#### R.F Visualización de Valoraciones
-Como Usuario quiero poder ver la opinión de otros usuarios respecto a los archivos para tener conocimiento de la utilidad o calidad de un archivo.
-#### R.F Edición de Valoraciones
-Como administrador quiero poder editar las valoraciones pudiendo responder a los usuarios que las realicen para dejar constancia de las opiniones de los usuarios.
+
+#### R.F Rechazo de archivos subidos
+Como administrador quiero redactar un rechazo justificado sobre un archivo que no deba publicarse para mantener la calidad de los archivos.
+
+#### R.F Consulta de rechazos
+Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicación para conocer fallos sobre mi archivo.
 
 #### 4.1.1. Requisitos de información
 
@@ -208,6 +237,8 @@ Como administrador quiero poder editar las valoraciones pudiendo responder a los
     - Fecha de inicio
     - Fecha de fin
     - Estado
+    - Mentor
+    - Mentorado
 
 
 ##### R.I.04. Información de las peticiones
@@ -251,7 +282,7 @@ Como administrador quiero poder editar las valoraciones pudiendo responder a los
 - Si soy un socio con una antigüedad menor a una semana e intento subir un archivo me da error
 - Si soy un socio con una antigüedad superior a una semana e intento subir un archivo no me da error
   
-##### R.N.06. Medidas para la moderación
+##### R.N.06. Moderación de usuarios
 
 - Como administrador quiero que los socios suspendidos no puedan subir ni descargar archivos para mantener la calidad de los archivos de la aplicación, sin impedir el estudio de los usuarios y como aliciente al uso correcto de la aplicación
 
