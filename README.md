@@ -227,6 +227,8 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
     - Estado
     - Mentor
     - Mentorado
+    - Asignatura
+    - Archivo
 
 
 ##### R.I.04. Información de las peticiones
@@ -262,12 +264,17 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 - Si soy un socio con una antigüedad superior a una semana e intento subir un archivo no me da error
 
 ##### R.N 03. Archivos sin propietario
-- Como usuario quiero que al consultar un archivo cuyo propietario ha sido borrado del sistema aparezca dicho propietario como \[borrado\] para poder mantener un ambiente activo dentro de la aplicación sin eliminar archivos ya presentes
+- Como presidente quiero que el nombre de un usuario que ha sido eliminado en el sistema aparezca como \[borrado\] en todos los campos correspondientes excepto en las mentorías para poder mantener un ambiente activo dentro de la aplicación sin eliminar archivos, valoraciones y otros elementos ya presentes
 
 **Prueba de aceptación**
 - La cuenta de un usuario es eliminada
 - El archivo subido por esa cuenta sigue disponible
 - El autor del archivo subido por este usuario aparece como \[borrado\]
+- Las valoraciones publicadas por esa cuenta son visibles
+- Las valoraciones escritas muestran un usuario \[borrado\]
+- Las peticiones publicadas por ese usuario siguen vigentes
+- Esas publicaciones muestren \[borrado\]
+
 
 ##### R.N 04. Renovación de usuarios
 
