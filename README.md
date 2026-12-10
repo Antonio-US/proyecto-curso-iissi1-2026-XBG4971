@@ -349,11 +349,11 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 #### Vista 1
 
-![](Vista1.png)
+![](Vista1Restricciones.png)
 
 #### Vista 2
 
-![](Vista2.png)
+![](Vista2Restricciones.png)
 
 ### 5.2. Escenarios de prueba
 
