@@ -314,7 +314,7 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 
 ##### R.N 08. Control sobre el formato de los archivos
-- Como administrador quiero que los archivos que se suban a la aplicación tengan un tamaño límite de 50 MB y sean del tipo .pdf, .png, .jpg, .zip, .md, .txt y extensiones propias de lenguajes de programación, para mantener el correcto funcionamiento e interacción con los usuarios.
+- Como administrador quiero que los archivos que se suban a la aplicación tengan un tamaño límite de 50 MB y sean del tipo .pdf, .png, .jpg, .zip, .md, .txt, .py, .java, .doc y extensiones propias de lenguajes de programación, para mantener el correcto funcionamiento e interacción con los usuarios.
 
 **Prueba de aceptación**
 
