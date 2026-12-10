@@ -10,13 +10,34 @@ enum RolUsuario
 	RolUsuario : Socio
 	RolUsuario : Administrador
 	RolUsuario : Presidente
-	RolUsuario : Técnico
+
+enum TipoArchivo{
+	Apuntes
+	Examen
+	Ejercicios
+}
+
+enum FormatoArchivo {
+	.pdf
+	.md
+	.txt
+	.png
+	.jpg
+	.zip
+	.py
+	.java
+}
+
+enum EstadoMentoría {
+	programada
+	enCurso
+	finalizada
+}
 
 ' Entidades y sus Atributos
 entity Usuario
 	Usuario : nombreUsuario
 	Usuario : contraseña
-	Usuario : fechaAntiguedad
 	Usuario : rol:RolUsuario
 	Usuario : nombre
 	Usuario : apellidos
@@ -37,11 +58,12 @@ entity ListaPermisos
 
 entity Archivo
 	Archivo : fechaSubida
-	Archivo : formato
+	Archivo : formato:FormatoArchivo
 	Archivo : direcciónArchivo
+	Archivo : tipo:TipoArchivo
 	Archivo : tamaño
 	Archivo : numDescargas
-	Archivo : verificado 
+	Archivo : verificación 
 
 
 entity Asignatura
@@ -53,28 +75,30 @@ entity Valoración
 	Valoración : puntuación
 	Valoración : reseña
 	Valoración : respuestaAdministrador [0..1]
+	Valoración : fechaValoración
 
 entity Petición
-	Petición : Asunto
+	Petición : asunto
 	Petición : mensajeUsuario
-	Petición : formato
+	Petición : formato:FormatoArchivo
 	Petición : leido
 	Petición : respuestaAdministrador [0..1]
 	Petición : cumplida
 
 entity Mentoría
     Mentoría : fechaInicio
-	Mentoría : fechaFin
+	Mentoría : fechaFin [0..1]
+	Mentoría : estado:EstadoMentoría
 
 entity Rechazo
 	Rechazo : razón
 
-Usuario "1" *--u- "1" ListaPermisos : cuentaCon >
+Usuario *--u- "*" ListaPermisos : cuentaCon >
 Usuario "*" -d- "*" Usuario : edita >
 
-Usuario "*" -u- "*" ListaPermisos : modifica >
+Usuario "*" -u- "*" ListaPermisos : crea >
 Usuario "0..1" -- "*" Archivo : sube >
-Usuario "0..2\n(administrador)" --- "*" Archivo : revisa >
+Usuario "0..*\n(administrador)" --- "*" Archivo : revisa >
 (Usuario,Archivo) .. Rechazo
 Usuario "1" -- "*" Archivo : edita >
 Usuario "*" -- "*" Archivo : descarga >
