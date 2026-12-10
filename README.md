@@ -263,7 +263,7 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 - Si soy un socio con una antigüedad menor a una semana e intento subir un archivo me da error
 - Si soy un socio con una antigüedad superior a una semana e intento subir un archivo no me da error
 
-##### R.N 03. Archivos sin propietario
+##### R.N 03. Referencias a usuarios borrados
 - Como presidente quiero que el nombre de un usuario que ha sido eliminado en el sistema aparezca como \[borrado\] en todos los campos correspondientes excepto en las mentorías para poder mantener un ambiente activo dentro de la aplicación sin eliminar archivos, valoraciones y otros elementos ya presentes
 
 **Prueba de aceptación**
