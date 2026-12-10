@@ -212,6 +212,8 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
         - Nombre de la asignatura
         - Titulación
         - Año de la carrera
+    - Rechazo, que debe constar de:
+        - Razón
 
 ##### R.I.02. Información de las cuentas de los usuarios
 
@@ -225,12 +227,15 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 	- Teléfono
 	- Dirección
 	- Correo
-    - Archivos, que debe de contar con: **MEEEEEEEHHHHHH: wtf**
-        - Archivo
-    - Permisos, que a su vez consta de:
-		- Nombre
-    	- Concedido
-		- Fecha
+    - ListaPermisos, que a su vez consta de:
+		- fechaCambio
+        - descarga
+        - subida
+        - eliminación
+        - administración
+        - verificación
+        - registro
+        - acceso
 ##### R.I.03. Información de las mentorías
 
 - Como socio quiero poder acceder a la siguiente información de las mentorías:
@@ -244,15 +249,14 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 ##### R.I.04. Información de las peticiones
 
 - Como socio quiero poder acceder a la siguiente información de las peticiones:
-	- Usuario
-	- Asignatura
+    - Asunto
+    - Mensaje del usuario
 	- Formato
-	- Mensaje del usuario
 	- Leído
+    - RespuestaAdministrador 
 	- Cumplida
     - fechaEdición
-    - fecha????
-	- Archivo
+
 
 #### 4.1.2. Reglas de negocio
 ##### R.N.01. Criterio de verificación de material
