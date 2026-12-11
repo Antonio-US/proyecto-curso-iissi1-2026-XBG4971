@@ -60,3 +60,223 @@ BEGIN
 	
 END //
 DELIMITER ;
+
+
+
+##### RF-31: Edición de peticiones #####
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	pEditarPeticiones(pPeticionesId INT, pArchivosId INT, pCumplida BOOL, pRespuestaAdministrador VARCHAR(255))
+	BEGIN
+		IF (fRolUsuario() <> 'Socio') THEN 
+			
+			IF (pCumplida IS NULL) THEN
+				SET pCumplida = FALSE;
+			END IF;
+		
+			UPDATE Peticiones
+			SET archivosId = pArchivosId, cumplida = pCumplida, respuestaAdministrador = pRespuestaAdministrador
+			WHERE peticionesId = pPeticionesId;
+		
+			UPDATE UsuariosPeticiones 
+			SET numSocio = fNumSocioUsuario()
+			WHERE peticionesId = pPeticionesId;
+			
+		ELSE
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+				
+			
+		END IF;
+				
+END//
+
+DELIMITER ;
+
+##### RF-30: Consulta de peticiones #####
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	pConsultarPeticiones(pPeticionesId INT)
+	BEGIN
+		
+		IF (fRolUsuario() <> 'Socio' OR fNumSocioUsuario() = (SELECT peticionador FROM Peticiones WHERE peticionesId = pPeticionesId)) THEN 
+			SELECT *
+			FROM Peticiones
+			WHERE peticionesId = pPeticionesId;
+			
+			IF (fRolUsuario() <> 'Socio' ) THEN 
+				
+				UPDATE Peticiones
+				SET leido = TRUE
+				WHERE peticionesId = pPeticionesId;
+				
+			END IF;	
+		
+		ELSE
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación no permitida';
+			
+		END IF;
+				
+END//
+DELIMITER ;
+
+##### RF-29: Petición de archivos #####
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	pPeticion(pAsunto VARCHAR(255),pMensajeUsuario VARCHAR(255), pFormato VARCHAR(255), pNombreAsignatura VARCHAR(255))
+	BEGIN
+		INSERT INTO Peticiones (asunto, mensajeUsuario, formato, peticionador,asignaturasId)
+		VALUES (pAsunto, pMensajeUsuario, pFormato,fNumSocioUsuario(),fAsignaturasId(pNombreAsignatura));
+				
+END//
+DELIMITER ;
+
+##### RF-22: Creación de asignaturas #####
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	pCrearAsignatura(pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
+	BEGIN
+		IF (fRolUsuario() <> 'Socio') THEN 
+			INSERT INTO Asignaturas (nombreAsignatura, titulacion, anoCarrera)
+			VALUES (pNombreAsignatura, pTitulacion, pAnoCarrera);
+		
+		ELSE
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+			
+		END IF;
+END//
+DELIMITER ;
+
+##### RF-23: Edición de asignaturas #####
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	pEditarAsignatura(pAsignaturasId INT, pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
+	BEGIN
+		IF (fRolUsuario() <> 'Socio') THEN 
+			IF (pNombreAsignatura IS NULL) THEN
+				SET pNombreAsignatura = (SELECT nombreAsignatura FROM Asignaturas WHERE asignaturasId = pAsignaturasId) ;
+			END IF;
+			
+			IF (pTitulacion IS NULL) THEN
+				SET pTitulacion = (SELECT titulacion FROM Asignaturas WHERE asignaturasId = pAsignaturasId) ;
+			END IF;
+			
+			IF (pAnoCarrera IS NULL) THEN
+				SET pAnoCarrera = (SELECT anoCarrera FROM Asignaturas WHERE asignaturasId = pAsignaturasId) ;
+			END IF;
+
+			UPDATE Asignaturas 
+			SET NombreAsignatura = pNombreAsignatura, Titulacion = pTitulacion, AnoCarrera = pAnoCarrera
+			WHERE asignaturasId = pAsignaturasId;
+			
+		ELSE
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+			
+		END IF;
+END//
+DELIMITER ;
+
+##### RF-24: Consulta de asignatura #####
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	pConsultarAsignatura(pNombreAsignaturas VARCHAR(255))
+	BEGIN
+		SELECT *
+		FROM Asignaturas
+		WHERE asignaturasId = fAsignaturasId(pNombreAsignaturas);
+			
+END//
+DELIMITER ;
+
+##### RF-21 y 20: Consulta de permisos de Socios #####
+
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	pConsultarPermisos(pNumSocio INT)
+	BEGIN
+		IF (pNumSocio <> fNumSocioUsuario() AND fRolUsuario() <> 'Socio' AND (fRolUsuario() = 'Presidente' OR 'Socio' = (SELECT rol FROM Usuarios WHERE numSocio = pNumSocio))) THEN
+			SELECT *
+			FROM ListaPermisos
+			WHERE usuario = pNumSocio;
+		ELSE
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación no permitida';
+			
+		END IF;
+
+			
+END//
+DELIMITER ;
+
+##### RF-33: Consulta de rechazos #####
+
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE
+	pConsultarRechazo(pRechazosId INT)
+	BEGIN
+		IF (fRolUsuario() <> 'Socio' OR fNumSocioUsuario() = (SELECT subidor FROM Rechazos r INNER JOIN Archivos a ON a.archivosId = r.archivosId WHERE r.rechazoId = pRechazosId)) THEN
+			SELECT *
+			FROM Rechazos
+			WHERE rechazoId = pRechazosId;
+		
+		ELSE
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación no permitida';
+			
+		END IF;
+			
+END//
+DELIMITER ;
+
+
+##### Funcion fRolUsuario te devuelve el rol del usuario que lo ejecuta  #####
+
+DELIMITER //
+CREATE OR REPLACE FUNCTION
+	fRolUsuario() RETURNS ENUM('Socio', 'Administrador', 'Presidente')
+	BEGIN
+		RETURN (
+			SELECT rol
+			FROM Usuarios
+			WHERE nombreUsuario = SUBSTRING_INDEX(USER(), '@', 1)
+		);
+	END //
+DELIMITER ;
+
+##### Funcion fNumSocioUsuario te devuelve el numSocio del usuario que lo ejecuta  #####
+
+DELIMITER //
+CREATE OR REPLACE FUNCTION
+	fNumSocioUsuario() RETURNS INT
+	BEGIN
+		RETURN (
+			SELECT numSocio
+			FROM Usuarios
+			WHERE nombreUsuario = SUBSTRING_INDEX(USER(), '@', 1)
+		);
+	END //
+DELIMITER ;
+
+##### Funcion fAsignaturasId te devuelve el id de Asignatuas con el nombre fNombreAsignatura  #####
+
+DELIMITER //
+CREATE OR REPLACE FUNCTION
+	fAsignaturasId(fNombreAsignatura VARCHAR(255)) RETURNS INT
+	BEGIN
+		RETURN (
+			SELECT asignaturasId
+			FROM Asignaturas
+			WHERE nombreAsignatura = fNombreAsignatura
+		);
+	END //
+DELIMITER ;
