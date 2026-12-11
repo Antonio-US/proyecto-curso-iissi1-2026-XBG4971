@@ -43,7 +43,24 @@ END //
 DELIMITER ;
 
 
-
+##### RF-08 Retirada de Archivos #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+ retirarArchivo (id INT, archId INT)
+ BEGIN
+ 	DECLARE w VARCHAR(20);
+ 	DECLARE v BOOL;
+ 	DECLARE p INT;
+ 		SELECT calcularPermisos(id) INTO p;
+ 		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+ 		SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
+ 			UPDATE Archivos SET verificado=0 WHERE archivosId=archId;
+ 		ELSE
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+		END IF;
+	END //
+	DELIMITER ;
 
 
 
@@ -280,3 +297,12 @@ CREATE OR REPLACE FUNCTION
 		);
 	END //
 DELIMITER ;
+##### Función calcularPermisos te devuelve el id de listaPermisos más reciente dado un numSocio #####
+DELIMITER //
+CREATE OR REPLACE FUNCTION
+	calcularPermisos(id INT) RETURNS INT
+	BEGIN
+		RETURN (SELECT MAX(listaPermisosId) FROM ListaPermisos WHERE usuario=id);
+	END //
+	DELIMITER ;
+		
