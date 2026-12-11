@@ -108,7 +108,7 @@ CREATE TABLE Rechazos(
 
 CREATE TABLE Mentorias(
   mentoriasId INT NOT NULL AUTO_INCREMENT,
-  fechaFin DATE NOT NULL,
+  fechaFin DATE,
   fechaInicio DATE NOT NULL,
   asignaturasId INT NOT NULL,
   usuarioMentor INT NOT NULL,
