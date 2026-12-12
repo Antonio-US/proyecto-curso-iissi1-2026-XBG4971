@@ -341,7 +341,7 @@ CREATE OR REPLACE PROCEDURE
 END//
 DELIMITER ;
 
-##### RF-06: Login de Usuarios. Dados un nombre de usuario y una contraseña, permitir que el usuario pueda hacer login. 
+##### RF-06: Login de Usuarios. #####
 DELIMITER // 
 CREATE OR REPLACE PROCEDURE pLoginUsuario(
 	pNombreUsuario VARCHAR(255), 
