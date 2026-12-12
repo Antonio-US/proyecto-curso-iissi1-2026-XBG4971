@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS UsuariosArchivos;
 DROP TABLE IF EXISTS UsuariosPeticiones;
 DROP TABLE IF EXISTS Peticiones;
 DROP TABLE IF EXISTS ListaPermisosUsuarios;
@@ -12,7 +13,7 @@ DROP TABLE IF EXISTS ListaPermisos;
 DROP TABLE IF EXISTS Usuarios;
 
 
-#TIENE DATOS
+
 CREATE TABLE Usuarios(
   numSocio INT NOT NULL AUTO_INCREMENT,
   nombreUsuario VARCHAR(255) NOT NULL,
@@ -33,7 +34,7 @@ CREATE TABLE Usuarios(
 
 
 
-#TIENE DATOS
+
 CREATE TABLE ListaPermisos(
   listaPermisosId INT NOT NULL AUTO_INCREMENT,
   fechaCambio DATE NOT NULL DEFAULT CURDATE(),
@@ -77,14 +78,12 @@ CREATE TABLE Archivos(
   asignaturasId INT NOT NULL,
   subidor INT NOT NULL,
   editor INT,
-  revisor INT,
+
   CHECK(numDescargas >= 0),
   PRIMARY KEY(archivosId),
   FOREIGN KEY(asignaturasId) REFERENCES Asignaturas(asignaturasId),
   FOREIGN KEY(subidor) REFERENCES Usuarios(numSocio),
   FOREIGN KEY(editor) REFERENCES Usuarios(numSocio)
-		ON DELETE SET NULL,
-  FOREIGN KEY(revisor) REFERENCES Usuarios(numSocio) 
 		ON DELETE SET NULL
 );
 
@@ -108,7 +107,7 @@ CREATE TABLE Rechazos(
 
 CREATE TABLE Mentorias(
   mentoriasId INT NOT NULL AUTO_INCREMENT,
-  fechaFin DATE,
+  fechaFin DATE ,
   fechaInicio DATE NOT NULL,
   asignaturasId INT NOT NULL,
   usuarioMentor INT NOT NULL,
@@ -227,7 +226,17 @@ CREATE TABLE UsuariosUsuarios(
    CONSTRAINT distintos CHECK(editor <> editado)
 );
 
-
+CREATE TABLE UsuariosArchivos(
+	usuariosArchivosId INT NOT NULL AUTO_INCREMENT,
+	revisor INT NOT NULL,
+	revisado INT NOT NULL,
+	PRIMARY KEY(usuariosArchivosId),
+	FOREIGN KEY(revisor) REFERENCES Usuarios(numSocio)
+	ON DELETE CASCADE,
+	FOREIGN KEY(revisado) REFERENCES Archivos(archivosId)
+	ON DELETE CASCADE,
+	UNIQUE(revisor, revisado)
+);
 
 
 
