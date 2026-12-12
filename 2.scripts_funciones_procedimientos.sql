@@ -12,6 +12,32 @@ BEGIN
 	END IF;
 END //
 DELIMITER ;
+##### Procedimiento auxiliar, asignar permisos por rol #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE 
+ pCambiarPermisos (i INT,n INT, r ENUM('Socio', 'Administrador', 'Presidente'))
+ BEGIN
+ DECLARE w VARCHAR(20);
+ DECLARE v BOOL;
+ DECLARE p INT;
+ 	SELECT calcularPermisos(i) INTO p ;
+ 	SELECT rol INTO w FROM Usuarios WHERE numSocio=n ;
+	SELECT administración INTO v FROM ListaPermisos WHERE usuario=p;
+ 	IF(w!=r AND v=1) THEN # hay que poner insert, y meter listaPermisosId
+ 		IF r='Socio' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(), 1,1,0,0,0,0,1,n) ;
+ 				UPDATE Usuarios SET rol='Socio' WHERE numSocio=n;
+ 		ELSEIF r='Administrador' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(),1,1,0,1,1,1,1,n) ;
+ 				UPDATE Usuarios SET rol='Administrador' WHERE numSocio=n;
+		ELSEIF r='Presidente' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(),1,1,1,1,1,1,1,n) ;
+				UPDATE Usuarios SET rol='Presidente' WHERE numSocio=n;
+		END IF;
+		INSERT INTO ListaPermisosUsuarios(numSocio, listaPermisosId) VALUES (n, LAST_INSERT_ID());
+	ELSE
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+		
+	END IF;
+END//
+DELIMITER ;
 
 
 ##### RF-04: Borrado de socios #####
@@ -59,10 +85,49 @@ BEGIN
 END //
 DELIMITER ;
 
+##### RF-09 Verificación de Archivos #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+verificarArchivo(id INT, archId INT )
+BEGIN
+	DECLARE w VARCHAR(20);
+	DECLARE v BOOL;
+	DECLARE p INT;
+		SELECT calcularPermisos(id) INTO p;
+		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+		SELECT verificación INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+		IF(v=1 AND (w='Presidente' OR w='Administrador'))THEN 
+			INSERT INTO UsuariosArchivos (revisor, revisado) VALUES (id, archId);
+			UPDATE Archivos SET verificado=verificado+1 WHERE archivosId=archId ;
+		ELSE
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+		END IF;
+END //
+DELIMITER ;
 
 
+##### RF-10 Borrado de archivo #####
 
-##### RF-08 Retirada de Archivos #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+ borrarArchivo (id INT, archId INT)
+ BEGIN
+ 	DECLARE w VARCHAR(20);
+ 	DECLARE v BOOL;
+ 	DECLARE p INT;
+ 		SELECT calcularPermisos(id) INTO p;
+ 		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+ 		SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
+ 			DELETE FROM Archivos WHERE archivosId=archId;
+ 		ELSE
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+		END IF;
+	END //
+DELIMITER ;
+
+
+##### RF-11 Retirada de Archivos #####
 	DELIMITER //
 CREATE OR REPLACE PROCEDURE
  retirarArchivo (id INT, archId INT)
@@ -75,6 +140,7 @@ CREATE OR REPLACE PROCEDURE
  		SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
  			UPDATE Archivos SET verificado=0 WHERE archivosId=archId;
+			DELETE FROM Rechazos WHERE archivosId = archId;
  		ELSE
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
 		END IF;
