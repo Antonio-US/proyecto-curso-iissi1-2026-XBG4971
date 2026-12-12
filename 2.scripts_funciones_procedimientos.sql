@@ -352,4 +352,21 @@ CREATE OR REPLACE FUNCTION
 		RETURN (SELECT rol FROM Usuarios WHERE numSocio=fNumSocio);
 	END //
 	DELIMITER ;
+
+
+
+
+
+
+##### Actualización de "estado" de Mentorías #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pActualizacionEstadoMentorias()
+BEGIN
+
+	UPDATE Mentorias SET estado = 'programada' WHERE CURDATE() < fechaInicio;
+	UPDATE Mentorias SET estado = 'finalizada' WHERE (fechaFin < CURDATE()) AND (fechaFin IS NOT NULL);
+	UPDATE Mentorias SET estado = 'enCurso' WHERE ((fechaInicio < CURDATE()) AND (CURDATE() < fechaFin)) OR ((fechaInicio < CURDATE()) AND (fechaFin IS NULL));
+	
+END //
+DELIMITER ;
 		
