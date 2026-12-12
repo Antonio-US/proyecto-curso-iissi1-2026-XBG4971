@@ -290,20 +290,23 @@ CREATE OR REPLACE PROCEDURE pRechazoArchivosSubidos(
 BEGIN 
 	DECLARE vArchivoRechazado INT; 
 	DECLARE vEsAdmin BOOL; 
+    DECLARE vTienePermisoVerificación BOOL; 
 	
 
 	SELECT archivosId INTO vArchivoRechazado 
 	FROM Archivos 
 	WHERE archivosId=pArchivoId; 
-	
 
 	SELECT COUNT(*) INTO vEsAdmin
 	FROM Usuarios 
 	WHERE numSocio = pNumSocio AND (rol = 'Administrador' OR rol = 'Presidente'); 
-	
+
+	SELECT verificación INTO vTienePermisoVerificación
+	FROM listapermisos 
+	WHERE listaPermisosId = calcularPermisos(pNumSocio); 
 
 	IF vArchivoRechazado IS NOT NULL THEN 
-		IF vEsAdmin = TRUE THEN 
+		IF vEsAdmin = TRUE AND vTienePermisoVerificación = TRUE THEN 
 			INSERT INTO rechazos(razon, numSocio, archivosId) 
 				VALUES (pRazon, pNumSocio, pArchivoId); 
 				
