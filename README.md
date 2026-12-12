@@ -491,6 +491,11 @@ FK(numSocio)/Usuarios\
 FK(peticionesId)/Peticiones\
 AK(numSocio, peticionesId)
 
+UsuariosArchivos(usuariosArchivosId, revisor, revisado)\
+PK(usuariosArchivosId)\
+FK(revisor)/Usuarios\
+FK(revisado)/Archivos\
+AK(revisor, revisado)
 
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
