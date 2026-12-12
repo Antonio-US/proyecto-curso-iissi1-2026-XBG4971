@@ -246,6 +246,39 @@ BEGIN
 END // 
 DELIMITER ; 
 
+##### RF-26: Visualización de valoraciones ##### 
+DELIMITER // 
+CREATE OR REPLACE PROCEDURE pVisualizacionValoraciones(
+	pNumSocio INT, 
+	pArchivosId INT
+)
+BEGIN 
+	DECLARE vExisteNumSocio BOOL; 
+	DECLARE vExisteArchivosId BOOL; 
+	
+	SELECT COUNT(*) INTO vExisteNumSocio 
+	FROM usuarios 
+	WHERE numSocio = pNumSocio; 
+	
+	SELECT COUNT(*) INTO vExisteArchivosId 
+	FROM archivos 
+	WHERE archivosId = pArchivosId; 
+	
+	IF vExisteNumSocio = FALSE THEN 
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No existe el usuario. '; 
+	END IF; 
+	
+	IF vExisteArchivosId = FALSE THEN 
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No existe el archivo que se intenta visualizar. '; 
+	
+	ELSE
+		SELECT reseña, puntuacion 
+		FROM valoraciones 
+		WHERE archivosId = pArchivosId; 
+	END IF; 
+END // 
+DELIMITER ;
+
 ##### RF-32: Rechazo de archivos subidos. #####
 
 DELIMITER // 
@@ -285,7 +318,6 @@ BEGIN
 	END IF; 
 END // 
 DELIMITER ; 
-
 
 ##### Funcion fAsignaturasId te devuelve el id de Asignatuas con el nombre fNombreAsignatura  #####
 
