@@ -43,6 +43,57 @@ END //
 DELIMITER ;
 
 
+
+
+
+##### RF-04: Borrado de socios #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pBorradoDeSocios(pPresidenteId INT, pUsuarioId INT)
+BEGIN
+	
+	IF (SELECT rol FROM Usuarios WHERE numSocio = pPresidenteId) = 'Presidente' THEN 
+		DELETE FROM Usuarios WHERE numSocio = pUsuarioId;
+	
+	ELSE
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para el presidente';
+	
+	END IF;
+
+END //
+DELIMITER ;
+
+
+
+
+
+
+##### RF-05: Edición de usuarios #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pEditarUsuario(pAdminId INT, pUsuarioId INT, pNombreUsuario VARCHAR(255), pContraseña VARCHAR(255), pRol ENUM('Socio', 'Administrador', 'Presidente'),
+pNombre VARCHAR(255), pApellidos VARCHAR(255), pTelefono INT, pDireccion VARCHAR(255), pCorreo VARCHAR(255))
+BEGIN
+	IF (SELECT rol FROM Usuarios WHERE numSocio = pAdminId) = 'Administrador' THEN
+		UPDATE Usuarios
+			SET nombreUsuario = pNombreUsuario,
+			    contraseña = pContraseña,
+			    rol = pRol,
+			    nombre = pNombre,
+			    apellidos = pApellidos,
+			    teléfono = pTelefono,
+			    dirección = pDireccion,
+			    correo = pCorreo
+			WHERE numSocio = pUsuarioId;
+			
+	ELSE
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para administradores';
+		
+	END IF;
+END //
+DELIMITER ;
+
+
+
+
 ##### RF-08 Retirada de Archivos #####
 	DELIMITER //
 CREATE OR REPLACE PROCEDURE
@@ -77,6 +128,41 @@ BEGIN
 	
 END //
 DELIMITER ;
+
+
+
+
+##### RF-14: Creación de Metorías #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pCreacionMentorias(pAdminId INT, pMentorId INT, pMentoradoId INT, pFechaInicio DATE, pFechaFin DATE, pAsignaturaId INT)
+BEGIN
+
+	DECLARE vEstado ENUM('programada','enCurso', 'finalizada');
+
+	IF (SELECT rol FROM Usuarios WHERE numSocio = pAdminId) = 'Administrador' THEN
+	
+		IF CURDATE() < pFechaInicio THEN
+			SET vEstado = 'programada';
+			
+		ELSEIF CURDATE() > pFechaFin AND pFechaFin IS NOT NULL THEN
+			SET vEstado = 'finalizada';
+			
+		ELSE
+			SET vEstado = 'enCurso';
+
+		END IF;
+		
+		INSERT INTO Mentorias(fechaFin, fechaInicio, asignaturasId, usuarioMentor, usuarioMentorado, estado)
+		VALUES(pFechaFin, pFechaInicio, pAsignaturaId, pMentorId, pMentoradoId, vEstado);
+		
+	ELSE
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para administradores';
+		
+	END IF;
+END //
+DELIMITER ;
+
+
 
 
 
