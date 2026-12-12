@@ -208,7 +208,7 @@ CREATE OR REPLACE PROCEDURE
 			FROM Peticiones
 			WHERE peticionesId = pPeticionesId;
 			
-			IF (fRolUsuario() <> 'Socio' ) THEN 
+			IF (((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio)) <> 'Socio' ) THEN 
 				
 				UPDATE Peticiones
 				SET leido = TRUE
