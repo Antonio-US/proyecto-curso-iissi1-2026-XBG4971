@@ -478,7 +478,7 @@ FK(listaPermisosId)/ListaPermisos\
 AK(numSocio, listaPermisosId)
 
 
-Peticiones(peticionesId, asunto, mensajeUsuario, formato:FormatoArchivo, leido, respuestaAdministrador, cumplida, peticionador,respondedor, archivosId, asignaturasId)\
+Peticiones(peticionesId, asunto, mensajeUsuario, formato:FormatoArchivo, leido, respuestaAdministrador, fechaCreacion, cumplida, peticionador,respondedor, archivosId, asignaturasId)\
 PK(peticionesId)\
 FK(peticionador)/Usuarios\
 FK(respondedor)/Usuarios\
