@@ -341,6 +341,39 @@ CREATE OR REPLACE PROCEDURE
 END//
 DELIMITER ;
 
+##### RF-06: Login de Usuarios. Dados un nombre de usuario y una contraseña, permitir que el usuario pueda hacer login. 
+DELIMITER // 
+CREATE OR REPLACE PROCEDURE pLoginUsuario(
+	pNombreUsuario VARCHAR(255), 
+	pContraseña VARCHAR(255)
+)
+BEGIN 
+	DECLARE vNumSocio INT;
+	DECLARE vPermisoId INT; 
+	DECLARE vAcceso BOOL; 
+
+	SELECT numSocio INTO vNumSocio 
+	FROM usuarios
+	WHERE nombreUsuario=pNombreUsuario AND contraseña=pContraseña; 
+
+	IF vNumSocio IS NULL THEN 
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = "Credenciales incorretas. "
+	ELSE 
+
+		SET vPermisoId = calcularPermisos(vNumSocio); 
+		SELECT acceso INTO vAcceso 
+		FROM listapermisos 
+		WHERE ListaPermisosId = vPermisoId; 
+		
+		IF vAcceso = 1 THEN 
+			SELECT vNumSocio AS numSocio, pNombreUsuario AS usuario, 'Sesión iniciada. ' AS mensaje; 
+		ELSE 
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT 'No tiene permiso de acceso al sistema. '; 
+		END IF; 
+	END IF; 
+END // 
+DELIMITER ; 
+
 
 ##### Funcion fRolUsuario te devuelve el rol del usuario que lo ejecuta  #####
 
