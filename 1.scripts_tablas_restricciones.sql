@@ -239,5 +239,6 @@ CREATE TABLE UsuariosArchivos(
 	UNIQUE(revisor, revisado)
 );
 
-
+INSERT INTO Usuarios (numSocio, nombreUsuario, contraseña, rol, nombre, apellidos, teléfono, dirección, correo)
+VALUES (-1, '[borrado]', '[borrado]', 'Socio', '[borrado]', '[borrado]', 600000000, '[borrado]', '[borrado]@[borrado].[borrado]');
 
