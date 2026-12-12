@@ -167,6 +167,7 @@ CREATE TABLE Peticiones(
   formato ENUM('.pdf', '.doc', '.zip', 'png', '.jpg', '.md', '.txt', '.py', '.java') NOT NULL,
   leido BOOL DEFAULT 0 NOT NULL,
   respuestaAdministrador VARCHAR(255),
+  fechaCreacion DATE NOT NULL,
   cumplida BOOL DEFAULT 0 NOT NULL,
   peticionador INT NOT NULL,
   archivosId INT,
