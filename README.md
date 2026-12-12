@@ -71,9 +71,8 @@ Da la capacidad de eliminar cuentas de usuario.
 #### Usuario Administrador
 - Usuario encargado de moderar archivos dentro de la aplicación y crear cuentas de socio. Este cuenta con los permisos de una cuenta de socio y además puede publicar archivos, verificarlos, ocultarlos, y restringir los permisos referentes a archivos y uso de cuentas.
 #### Usuario Presidente
-- Un usuario presidente tiene permisos de control total sobre los archivos, permisos de uso de los perfiles y permisos de administración. Es el rango de máxima autoridad dentro de la gestión de permisos e información. 
-#### Usuario Técnico
-- Es un usuario superadministrador con control total sobre las cuentas y la estructura del programa de la aplicación pudiendo proveer de un servicio de mantenimiento y gestión de errores una vez puesta en marcha la aplicación. La manipulación de datos ajenos no debe darse en ningún caso salvo un motivo de fallo justificado relacionado exclusivamente con el software funcional de la aplicación.
+- Un usuario presidente es un superadministrador tiene permisos de control total sobre los archivos, permisos de uso de los perfiles y permisos de administración. Es el rango de máxima autoridad dentro de la gestión de permisos e información. 
+
 
 ## 4. Catálogo de requisitos
 
@@ -284,7 +283,7 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 - Llegado septiembre todas las cuentas de socios son suspendidas
 - Como socio si intento subir o descargar archivos me da error
-- Como administrador, presidente o técnico no me veo afectado
+- Como administrador o presidente no me veo afectado
 
 ##### R.N 05. Control de calidad y utilidad
 
