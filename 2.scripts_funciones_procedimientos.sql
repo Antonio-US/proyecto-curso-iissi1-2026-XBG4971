@@ -437,6 +437,19 @@ DELIMITER ;
 
 
 
+##### RN-09: Borrado de peticiones cumplidas #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pBorradoPeticionesCumplidad()
+BEGIN 
+
+	DELETE FROM peticiones WHERE cumplida = TRUE AND fechaCreacion <= CURDATE() - INTERVAL 1 MONTH;
+	
+END //
+DELIMITER ;
+
+
+
+
 
 ##### Actualización de "estado" de Mentorías #####
 DELIMITER //
