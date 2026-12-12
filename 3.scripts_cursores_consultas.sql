@@ -24,8 +24,10 @@ DELIMITER ;
 
 ##### RF-12: Listado de archivos #####
 DELIMITER //
-CREATE OR REPLACE PROCEDURE pListadoDeArchivos(pNombreAsignatura VARCHAR(255), pAnoCarrera INT, pTitulacion VARCHAR(255), pTipo ENUM('Apuntes', 'Examenes', 'Ejercicios'))
+CREATE OR REPLACE PROCEDURE pListadoDeArchivos(pNombreAsignatura VARCHAR(255), pAnoCarrera INT, pTitulacion VARCHAR(255), pTipo ENUM('Boletín', 'Teoría', 'Examen'))
 BEGIN
+
+	CALL pActualizacionArchivos();
 	
 	SELECT Arch.* FROM Asignaturas Asig, Archivos Arch WHERE Arch.asignaturasId = Asig.asignaturasId AND
 			(pNombreAsignatura IS NULL OR Asig.nombreAsignatura = pNombreAsignatura) AND
@@ -35,6 +37,7 @@ BEGIN
 	
 END //
 DELIMITER ;
+
 
 
 
