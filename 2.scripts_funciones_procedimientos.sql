@@ -19,7 +19,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE pBorradoDeSocios(pPresidenteId INT, pUsuarioId INT)
 BEGIN
 	
-	IF (SELECT rol FROM Usuarios WHERE numSocio = pPresidenteId) = 'Presidente' THEN 
+	IF fRolUsuario(pPresidenteId) = 'Presidente' THEN 
 		DELETE FROM Usuarios WHERE numSocio = pUsuarioId;
 	
 	ELSE
@@ -40,7 +40,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE pEditarUsuario(pAdminId INT, pUsuarioId INT, pNombreUsuario VARCHAR(255), pContraseña VARCHAR(255), pRol ENUM('Socio', 'Administrador', 'Presidente'),
 pNombre VARCHAR(255), pApellidos VARCHAR(255), pTelefono INT, pDireccion VARCHAR(255), pCorreo VARCHAR(255))
 BEGIN
-	IF (SELECT rol FROM Usuarios WHERE numSocio = pAdminId) = 'Administrador' THEN
+	IF fRolUsuario(pAdminId) = 'Administrador' THEN
 		UPDATE Usuarios
 			SET nombreUsuario = pNombreUsuario,
 			    contraseña = pContraseña,
@@ -91,7 +91,7 @@ BEGIN
 
 	DECLARE vEstado ENUM('programada','enCurso', 'finalizada');
 
-	IF (SELECT rol FROM Usuarios WHERE numSocio = pAdminId) = 'Administrador' THEN
+	IF fNumSocio(pAdminId) = 'Administrador' THEN
 	
 		IF CURDATE() < pFechaInicio THEN
 			SET vEstado = 'programada';
@@ -124,7 +124,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 	pEditarPeticiones(pNumSocio INT, pPeticionesId INT, pArchivosId INT, pCumplida BOOL, pRespuestaAdministrador VARCHAR(255))
 	BEGIN
-		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio') THEN 
+		IF (fNumSocio(pNumSocio) <> 'Socio') THEN 
 			
 			IF (pCumplida IS NULL) THEN
 				SET pCumplida = FALSE;
@@ -168,7 +168,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 	pCrearAsignatura(pNumSocio INT, pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
 	BEGIN
-		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio') THEN 
+		IF (fNumSocio(pNumSocio) <> 'Socio') THEN 
 			INSERT INTO Asignaturas (nombreAsignatura, titulacion, anoCarrera)
 			VALUES (pNombreAsignatura, pTitulacion, pAnoCarrera);
 		
@@ -186,7 +186,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 	pEditarAsignatura(pNumSocio INT, pAsignaturasId INT, pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
 	BEGIN
-		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio') THEN 
+		IF (fNumSocio(pNumSocio) <> 'Socio') THEN 
 			IF (pNombreAsignatura IS NULL) THEN
 				SET pNombreAsignatura = (SELECT nombreAsignatura FROM Asignaturas WHERE asignaturasId = pAsignaturasId) ;
 			END IF;
@@ -303,9 +303,18 @@ DELIMITER ;
 ##### Función calcularPermisos te devuelve el id de listaPermisos más reciente dado un numSocio #####
 DELIMITER //
 CREATE OR REPLACE FUNCTION
-	calcularPermisos(id INT) RETURNS INT
+	fCalcularPermisos(id INT) RETURNS INT
 	BEGIN
 		RETURN (SELECT MAX(listaPermisosId) FROM ListaPermisos WHERE usuario=id);
+	END //
+	DELIMITER ;
+
+##### Función fRolUsuario devuelve el rol de un determinado numSocio#####
+DELIMITER //
+CREATE OR REPLACE FUNCTION
+	fRolUsuario(fNumSocio INT) RETURNS ENUM('Socio', 'Administrador', 'Presidente')
+	BEGIN
+		RETURN (SELECT rol FROM Usuarios WHERE numSocio=fNumSocio);
 	END //
 	DELIMITER ;
 		
