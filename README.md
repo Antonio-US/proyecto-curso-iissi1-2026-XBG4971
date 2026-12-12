@@ -126,51 +126,52 @@ Como administrador quiero consultar el registro de mentorías, filtrando una bú
 #### R.F 16 Edición de Mentorías
 Como administrador quiero poder editar la información de una mentoría para poder actualizar datos del registro fácilmente.
 
-#### R.F 18 Gestión de roles y permisos de socios: 
+#### R.F 17 Gestión de roles y permisos de socios: 
 Como administrador, quiero establecer permisos distintos sustituyéndolos por los permisos anteriores a estos para gestionar y controlar las funciones que cada socio pueda desempeñar.
 
-#### R.F 19.Gestión de roles y permisos de administradores: 
+#### R.F 18.Gestión de roles y permisos de administradores: 
 Como presidente quiero establecer permisos distintos a los administradores sustituyéndolos por los permisos anteriores a estos para controlar las acciones que pueden realizar los administradores.
 
-#### R.F 20. Consulta de Permisos de socios: 
+#### R.F 19. Consulta de Permisos de socios: 
 Como administrador quiero consultar las acciones permitidas por un socio para tener constancia de los derechos de los socios.
 
-#### R.F 21. Consulta de Permisos de socios: 
+#### R.F 20. Consulta de Permisos de socios: 
 Como presidente quiero consultar las acciones permitidas por un administrador para tener constancia de los derechos de los administradores.
 
-#### R.F 22. Creación de Asignaturas
+#### R.F 21. Creación de Asignaturas
 Como administrador quiero crear asignaturas en el sistema para facilitar la búsqueda de archivos relacionados con éstas.
 
-#### R.F 23. Edición de Asignaturas
+#### R.F 22. Edición de Asignaturas
 Como administrador quiero editar las características de una asignatura o borrarla para mantener unos datos actualizados que no comprometan el servicio de la aplicación.
 
-#### R.F 24. Consulta de Asignaturas
+#### R.F 23. Consulta de Asignaturas
 Como Usuario quiero consultar las asignaturas que hay en el sistema para poder usar la información en la búsqueda de archivos.
 
-#### R.F 25. Valoración de archivos: 
+#### R.F 24. Valoración de archivos: 
 Como usuario, quiero poder calificar la utilidad de cada archivo mediante un sistema de calificación basado en una puntuación y una reseña, para informar u opinar sobre un archivo. 
 
-#### R.F 26. Visualización de Valoraciones
+#### R.F 25. Visualización de Valoraciones
 Como Usuario quiero poder ver la opinión de otros usuarios respecto a los archivos para tener conocimiento de la utilidad o calidad de un archivo.
 
-#### R.F 27. Edición de Valoraciones
+#### R.F 26. Edición de Valoraciones
 Como administrador quiero poder borrar o editar las valoraciones pudiendo responder a los usuarios que las realicen para dejar constancia de las opiniones de los usuarios.
-#### R.F 28. Borrado de Valoraciones
+
+#### R.F 27. Borrado de Valoraciones
 Como administrador quiero poder eliminar valoraciones que no cumplan las normas de convivencia de la aplicación para mantener una asistencia a los usuarios correcta.
 
-#### R.F 29. Petición de archivos: 
+#### R.F 28. Petición de archivos: 
 Como usuario quiero poder realizar peticiones sobre un archivos concreto demandado siendo los administradores los responsables de satisfacer las peticiones para complementar los servicios ofrecidos por la aplicación.
 
-#### R.F 30. Consulta de Peticiones
+#### R.F 29. Consulta de Peticiones
 Como administrador quiero poder ver las peticiones hechas por usuarios para valorar las necesidades de los mismos.
 
-#### R.F 31. Edición de Peticiones
+#### R.F 30. Edición de Peticiones
 Como administrador quiero editar los datos de una petición referentes a el cumplimiento de la misma para aclarar al usuario cuando una petición ha sido leída o cumplida.
 
-#### R.F 32. Rechazo de archivos subidos
+#### R.F 31. Rechazo de archivos subidos
 Como administrador quiero redactar un rechazo justificado sobre un archivo que no deba publicarse para mantener la calidad de los archivos.
 
-#### R.F 33. Consulta de rechazos
+#### R.F 32. Consulta de rechazos
 Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicación para conocer fallos sobre mi archivo.
 
 #### 4.1.1. Requisitos de información
