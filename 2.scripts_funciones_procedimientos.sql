@@ -170,9 +170,9 @@ DELIMITER ;
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
-	pEditarPeticiones(pPeticionesId INT, pArchivosId INT, pCumplida BOOL, pRespuestaAdministrador VARCHAR(255))
+	pEditarPeticiones(pNumSocio INT, pPeticionesId INT, pArchivosId INT, pCumplida BOOL, pRespuestaAdministrador VARCHAR(255))
 	BEGIN
-		IF (fRolUsuario() <> 'Socio') THEN 
+		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio') THEN 
 			
 			IF (pCumplida IS NULL) THEN
 				SET pCumplida = FALSE;
@@ -183,7 +183,7 @@ CREATE OR REPLACE PROCEDURE
 			WHERE peticionesId = pPeticionesId;
 		
 			UPDATE UsuariosPeticiones 
-			SET numSocio = fNumSocioUsuario()
+			SET numSocio = pNumSocio
 			WHERE peticionesId = pPeticionesId;
 			
 		ELSE
@@ -200,10 +200,10 @@ DELIMITER ;
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
-	pConsultarPeticiones(pPeticionesId INT)
+	pConsultarPeticiones(pNumsocio INT, pPeticionesId INT)
 	BEGIN
 		
-		IF (fRolUsuario() <> 'Socio' OR fNumSocioUsuario() = (SELECT peticionador FROM Peticiones WHERE peticionesId = pPeticionesId)) THEN 
+		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio' OR pNumSocio = (SELECT peticionador FROM Peticiones WHERE peticionesId = pPeticionesId)) THEN 
 			SELECT *
 			FROM Peticiones
 			WHERE peticionesId = pPeticionesId;
@@ -228,10 +228,10 @@ DELIMITER ;
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
-	pPeticion(pAsunto VARCHAR(255),pMensajeUsuario VARCHAR(255), pFormato VARCHAR(255), pNombreAsignatura VARCHAR(255))
+	pPeticion(pNumSocio INT, pAsunto VARCHAR(255),pMensajeUsuario VARCHAR(255), pFormato VARCHAR(255), pNombreAsignatura VARCHAR(255))
 	BEGIN
 		INSERT INTO Peticiones (asunto, mensajeUsuario, formato, peticionador,asignaturasId)
-		VALUES (pAsunto, pMensajeUsuario, pFormato,fNumSocioUsuario(),fAsignaturasId(pNombreAsignatura));
+		VALUES (pAsunto, pMensajeUsuario, pFormato,pNumSocio,fAsignaturasId(pNombreAsignatura));
 				
 END//
 DELIMITER ;
@@ -241,9 +241,9 @@ DELIMITER ;
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
-	pCrearAsignatura(pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
+	pCrearAsignatura(pNumSocio INT, pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
 	BEGIN
-		IF (fRolUsuario() <> 'Socio') THEN 
+		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio') THEN 
 			INSERT INTO Asignaturas (nombreAsignatura, titulacion, anoCarrera)
 			VALUES (pNombreAsignatura, pTitulacion, pAnoCarrera);
 		
@@ -259,9 +259,9 @@ DELIMITER ;
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
-	pEditarAsignatura(pAsignaturasId INT, pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
+	pEditarAsignatura(pNumSocio INT, pAsignaturasId INT, pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
 	BEGIN
-		IF (fRolUsuario() <> 'Socio') THEN 
+		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio') THEN 
 			IF (pNombreAsignatura IS NULL) THEN
 				SET pNombreAsignatura = (SELECT nombreAsignatura FROM Asignaturas WHERE asignaturasId = pAsignaturasId) ;
 			END IF;
@@ -305,9 +305,9 @@ DELIMITER ;
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
-	pConsultarPermisos(pNumSocio INT)
+	pConsultarPermisos(pNumSocio INT, pNumConsultor INT )
 	BEGIN
-		IF (pNumSocio <> fNumSocioUsuario() AND fRolUsuario() <> 'Socio' AND (fRolUsuario() = 'Presidente' OR 'Socio' = (SELECT rol FROM Usuarios WHERE numSocio = pNumSocio))) THEN
+		IF (pNumSocio <> pNumConsultor AND (SELECT rol FROM Usuarios WHERE numSocio = pNumConsultor) <> 'Socio' AND ((SELECT rol FROM Usuarios WHERE numSocio = pNumConsultor) = 'Presidente' OR 'Socio' = (SELECT rol FROM Usuarios WHERE numSocio = pNumSocio))) THEN
 			SELECT *
 			FROM ListaPermisos
 			WHERE usuario = pNumSocio;
@@ -326,9 +326,9 @@ DELIMITER ;
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
-	pConsultarRechazo(pRechazosId INT)
+	pConsultarRechazo(pNumSocio INT, pRechazosId INT)
 	BEGIN
-		IF (fRolUsuario() <> 'Socio' OR fNumSocioUsuario() = (SELECT subidor FROM Rechazos r INNER JOIN Archivos a ON a.archivosId = r.archivosId WHERE r.rechazoId = pRechazosId)) THEN
+		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio' OR pNumSocio = (SELECT subidor FROM Rechazos r INNER JOIN Archivos a ON a.archivosId = r.archivosId WHERE r.rechazoId = pRechazosId)) THEN
 			SELECT *
 			FROM Rechazos
 			WHERE rechazoId = pRechazosId;
@@ -375,33 +375,6 @@ END //
 DELIMITER ; 
 
 
-##### Funcion fRolUsuario te devuelve el rol del usuario que lo ejecuta  #####
-
-DELIMITER //
-CREATE OR REPLACE FUNCTION
-	fRolUsuario() RETURNS ENUM('Socio', 'Administrador', 'Presidente')
-	BEGIN
-		RETURN (
-			SELECT rol
-			FROM Usuarios
-			WHERE nombreUsuario = SUBSTRING_INDEX(USER(), '@', 1)
-		);
-	END //
-DELIMITER ;
-
-##### Funcion fNumSocioUsuario te devuelve el numSocio del usuario que lo ejecuta  #####
-
-DELIMITER //
-CREATE OR REPLACE FUNCTION
-	fNumSocioUsuario() RETURNS INT
-	BEGIN
-		RETURN (
-			SELECT numSocio
-			FROM Usuarios
-			WHERE nombreUsuario = SUBSTRING_INDEX(USER(), '@', 1)
-		);
-	END //
-DELIMITER ;
 
 ##### Funcion fAsignaturasId te devuelve el id de Asignatuas con el nombre fNombreAsignatura  #####
 
