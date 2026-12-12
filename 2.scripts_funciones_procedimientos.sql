@@ -368,12 +368,51 @@ BEGIN
 		IF vAcceso = 1 THEN 
 			SELECT vNumSocio AS numSocio, pNombreUsuario AS usuario, 'Sesión iniciada. ' AS mensaje; 
 		ELSE 
-			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT 'No tiene permiso de acceso al sistema. '; 
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No tiene permiso de acceso al sistema. '; 
 		END IF; 
 	END IF; 
 END // 
 DELIMITER ; 
 
+##### RF-32: Rechazo de archivos subidos. #####
+
+DELIMITER // 
+CREATE OR REPLACE PROCEDURE pRechazoArchivosSubidos(
+	pArchivoId INT, 
+	pNumSocio INT, 
+	pRazon VARCHAR(255)
+)
+BEGIN 
+	DECLARE vArchivoRechazado INT; 
+	DECLARE vEsAdmin BOOL; 
+	
+
+	SELECT archivosId INTO vArchivoRechazado 
+	FROM Archivos 
+	WHERE archivosId=pArchivoId; 
+	
+
+	SELECT COUNT(*) INTO vEsAdmin
+	FROM Usuarios 
+	WHERE numSocio = pNumSocio AND (rol = 'Administrador' OR rol = 'Presidente'); 
+	
+
+	IF vArchivoRechazado IS NOT NULL THEN 
+		IF vEsAdmin = TRUE THEN 
+			INSERT INTO rechazos(razon, numSocio, archivosId) 
+				VALUES (pRazon, pNumSocio, pArchivoId); 
+				
+				UPDATE archivos 
+				SET verificado = -1, revisor = pNumSocio 
+				WHERE archivosId = pArchivoId; 
+		ELSE 
+			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No tiene permiso para redactar un rechazo. '; 
+		END IF; 
+	ELSE 
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El archivo no existe. '; 
+	END IF; 
+END // 
+DELIMITER ; 
 
 
 ##### Funcion fAsignaturasId te devuelve el id de Asignatuas con el nombre fNombreAsignatura  #####
