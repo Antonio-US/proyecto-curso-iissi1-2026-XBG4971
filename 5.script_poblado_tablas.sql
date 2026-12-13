@@ -1,3 +1,4 @@
+
 INSERT INTO Usuarios (nombreUsuario, contraseña, rol, nombre, apellidos, teléfono, dirección, correo) VALUES
 ('carlos_presi', 'PresiETSII26', 'Presidente', 'Carlos', 'Mendoza Ruiz', 611222333, 'Av. Reina Mercedes 12, Sevilla', 'carlos.mendoza@etsii.us.es'),
 ('laura_admin', 'AdminETSII26', 'Administrador', 'Laura', 'Gómez Navarro', 622333444, 'C/ Tarfia 8, Sevilla', 'laura.gomez@etsii.us.es'),
@@ -9,9 +10,9 @@ INSERT INTO Usuarios (nombreUsuario, contraseña, rol, nombre, apellidos, teléf
 INSERT INTO ListaPermisos (fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES
 ('2026-09-15', 1, 1, 1, 1, 1, 1, 1, 1), 
 ('2026-09-15', 1, 1, 0, 1, 1, 1, 1, 2), 
-('2026-09-20', 1, 1, 0, 0, 0, 0, 1, 3),
-('2026-09-20', 1, 1, 0, 0, 0, 0, 1, 4), 
-('2026-09-22', 1, 1, 0, 0, 0, 0, 1, 5);
+('2026-09-20', 1, 1, 0, 0, 0, 0, 1, 3), 
+('2026-09-20', 1, 1, 0, 0, 0, 0, 1, 4),
+('2026-09-22', 1, 1, 0, 0, 0, 0, 1, 5); 
 
 
 INSERT INTO Asignaturas (nombreAsignatura, titulacion, anoCarrera) VALUES
@@ -58,9 +59,9 @@ INSERT INTO Valoraciones (puntuacion, reseña, respuestaAdministrador, fechaValo
 (4, 'Muy útil', '¡Gracias por tu valoración!', '2026-11-25', 4, 4, 2, 3);
 
 
-INSERT INTO Peticiones (asunto, mensajeUsuario, formato, leido, respuestaAdministrador, cumplida, peticionador, archivosId, asignaturasId) VALUES
-('Exámenes parciales de ADDA', '¿Podríais subir exámenes de parciales de ADDA de otros cursos?', '.pdf', 1, 'hecho', 1, 4, 3, 2),
-('Apuntes de Inteligencia Artificial', 'Necesitaría los apuntes del tema 3 de Inteligencia Artificial.', '.pdf', 1, NULL, 0, 5, NULL, 6);
+INSERT INTO Peticiones (asunto, mensajeUsuario, formato, fechaCreacion, leido, respuestaAdministrador, cumplida, peticionador, archivosId, asignaturasId) VALUES
+('Exámenes parciales de ADDA', '¿Podríais subir exámenes de parciales de ADDA de otros cursos?', '.pdf','2026-09-12', 1, 'hecho', 1, 4, 3, 2),
+('Apuntes de Inteligencia Artificial', 'Necesitaría los apuntes del tema 3 de Inteligencia Artificial.', '.pdf','2026-11-23', 1, NULL, 0, 5, NULL, 6);
 
 
 INSERT INTO UsuariosPeticiones (numSocio, peticionesId) VALUES
@@ -79,7 +80,4 @@ INSERT INTO ListaPermisosUsuarios (numSocio, listaPermisosId) VALUES
 INSERT INTO UsuariosUsuarios (editor, editado) VALUES
 (2, 3),
 (1, 2);
-
-
-
 
