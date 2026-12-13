@@ -705,7 +705,20 @@ CREATE OR REPLACE FUNCTION
 	END //
 	DELIMITER ;
 
-
+##### RN-04 Renovación de Socios #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+suspensionCuentasSocio()
+BEGIN
+	IF (MONTH(CURDATE())=9 AND DAY(CURDATE())=1) THEN
+		
+		INSERT INTO listapermisos (fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario)
+		SELECT CURDATE(), lp.descarga, lp.subida, lp.eliminación, lp.administración, lp.verificación, lp.registro, 0, u.numSocio
+		FROM usuarios u
+		JOIN listapermisos lp ON lp.listaPermisosId=calcularPermisos(u.numSocio) WHERE u.rol='Socio';
+	END IF;
+END //
+DELIMITER ;
 
 
 ##### RN-06: Actualización de archivos #####
