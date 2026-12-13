@@ -85,6 +85,23 @@ BEGIN
 	END IF;
 END //
 DELIMITER ;
+##### RF-07 Subida de Archivos #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+subirArchivo (id INT, forma ENUM('.pdf', '.doc', '.zip', 'png', '.jpg', '.md', '.txt', '.py', '.java'),peso VARCHAR(255), asignatura INT, enlace VARCHAR(255), clase ENUM('Boletín', 'Teoría', 'Examen'))
+BEGIN
+	DECLARE w BOOL;
+	DECLARE P INT;
+	SELECT calcularPermisos(id) INTO p;
+	SELECT subida INTO w FROM ListaPermisos WHERE listaPermisosId=p;
+	IF(w=1) THEN
+		INSERT INTO Archivos ( fechaSubida, formato, direccionArchivo, tamaño, numDescargas, verificado, tipo, asignaturasId, subidor, editor) VALUES(CURDATE(), forma, enlace, peso, 0, 0, clase, asignatura, id, NULL);
+	ELSE
+		SIGNAL SQLSTATE '45001' SET MESSAGE_TEXT = 'Operación no válida';
+	END IF;
+END //
+DELIMITER ;
+
 ##### RF-08 Revisión de Archivos #####
 	DELIMITER //
 CREATE OR REPLACE PROCEDURE
