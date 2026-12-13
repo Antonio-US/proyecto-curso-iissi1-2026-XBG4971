@@ -81,6 +81,7 @@ entity Petición
 	Petición : asunto
 	Petición : mensajeUsuario
 	Petición : formato:FormatoArchivo
+	Petición : fechaCreación
 	Petición : leido
 	Petición : respuestaAdministrador [0..1]
 	Petición : cumplida
@@ -93,9 +94,8 @@ entity Mentoría
 entity Rechazo
 	Rechazo : razón
 
+Usuario "*" -- "*" Usuario : edita >
 Usuario *--u- "*" ListaPermisos : cuentaCon >
-Usuario "*" -d- "*" Usuario : edita >
-
 Usuario "*" -u- "*" ListaPermisos : crea >
 Usuario "0..1" -- "*" Archivo : sube >
 Usuario "0..*\n(administrador)" --- "*" Archivo : revisa >
@@ -104,9 +104,7 @@ Usuario "1" -- "*" Archivo : edita >
 Usuario "*" -- "*" Archivo : descarga >
 (Usuario, Archivo) .. Valoración
 Usuario "1\n(administrador)" -l- "*" Valoración : responde >
-
 Archivo "*" -- "1" Asignatura : perteneceA >
-
 
 Usuario "*\n(administrador)" -- "*" Petición : cambia >
 Usuario "1" -r- "*" Petición : realiza >
