@@ -506,6 +506,45 @@ BEGIN
 END // 
 DELIMITER ; 
 
+##### RF-26: Edición de valoraciones #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pEditarValoracion(
+    pValoracionesId INT,
+    pNumSocio INT,
+    pRespuestaAdministrador VARCHAR(255),
+    pEliminar BOOL
+)
+BEGIN
+    DECLARE vExisteValoracion BOOL;
+    DECLARE vEsAdmin BOOL;
+
+    SELECT COUNT(*) INTO vExisteValoracion
+    FROM Valoraciones
+    WHERE valoracionesId = pValoracionesId;
+
+    SELECT COUNT(*) INTO vEsAdmin
+    FROM Usuarios
+    WHERE numSocio = pNumSocio AND (rol = 'Administrador' OR rol = 'Presidente');
+
+    IF vExisteValoracion = FALSE THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La valoración indicada no existe. ';
+    ELSEIF vEsAdmin = FALSE THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores o Presidente. ';
+    ELSE
+
+        IF pEliminar = TRUE THEN
+            DELETE FROM Valoraciones
+            WHERE valoracionesId = pValoracionesId;
+        ELSE
+            UPDATE Valoraciones
+            SET respuestaAdministrador = pRespuestaAdministrador, respondedor = pNumSocio
+            WHERE valoracionesId = pValoracionesId;
+        END IF;
+    END IF;
+END //
+DELIMITER ;
+
+
 ##### Funcion fAsignaturasId te devuelve el id de Asignatuas con el nombre fNombreAsignatura  #####
 
 DELIMITER //
