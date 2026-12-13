@@ -651,6 +651,29 @@ BEGIN
 END //
 DELIMITER ;
 
+##### RF-03: Consulta de datos de Administrador #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pConsultarDatosAdministrador(
+    pPresidenteId INT,
+    pNumSocioAdmin INT
+)
+BEGIN
+    DECLARE vEsPresidente BOOL;
+
+    SELECT COUNT(*) INTO vEsPresidente
+    FROM Usuarios
+    WHERE numSocio = pPresidenteId AND rol = 'Presidente';
+
+    IF vEsPresidente = FALSE THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para el Presidente. ';
+    ELSE
+        SELECT numSocio, nombreUsuario, rol, nombre, apellidos, teléfono, dirección, correo
+        FROM Usuarios
+        WHERE (pNumSocioAdmin IS NULL OR numSocio = pNumSocioAdmin);
+    END IF;
+END //
+DELIMITER ;
+
 ##### Funcion fAsignaturasId te devuelve el id de Asignatuas con el nombre fNombreAsignatura  #####
 
 DELIMITER //
