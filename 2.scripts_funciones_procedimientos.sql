@@ -618,6 +618,25 @@ CREATE OR REPLACE PROCEDURE
 			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación no permitida';
 			
 		END IF;
+##### RF-28: Borrado de Valoraciones #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+ borrarValoracion (id INT, valId INT)
+ BEGIN
+ 	DECLARE w VARCHAR(20);
+ 	DECLARE v BOOL;
+ 	DECLARE p INT;
+ 		SELECT calcularPermisos(id) INTO p;
+ 		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+ 		SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
+ 			DELETE FROM Valoraciones WHERE valoracionesId=valId;
+ 		ELSE
+ 			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+		END IF;
+	END //
+DELIMITER ;
+
 			
 END//
 DELIMITER ;
