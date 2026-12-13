@@ -145,7 +145,7 @@ CREATE TABLE Valoraciones(
   fechaValoracion DATE NOT NULL,
   numSocio INT NOT NULL,
   descargador INT NOT NULL,
-  respondedor INT NOT NULL,
+  respondedor INT,
   archivosId INT NOT NULL,
   CHECK(puntuacion<6 AND puntuacion>=0),
   CONSTRAINT camposNoVacios CHECK(reseña <> '' AND respuestaAdministrador <> ''),
@@ -165,14 +165,13 @@ CREATE TABLE Peticiones(
   asunto VARCHAR(255) NOT NULL,
   mensajeUsuario VARCHAR(255) NOT NULL,
   formato ENUM('.pdf', '.doc', '.zip', 'png', '.jpg', '.md', '.txt', '.py', '.java') NOT NULL,
+  fechaCreacion DATE NOT NULL,
   leido BOOL DEFAULT 0 NOT NULL,
   respuestaAdministrador VARCHAR(255),
-  fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
   cumplida BOOL DEFAULT 0 NOT NULL,
   peticionador INT NOT NULL,
   archivosId INT,
   asignaturasId INT NOT NULL,
-
   PRIMARY KEY(peticionesId),
   FOREIGN KEY(peticionador) REFERENCES Usuarios(numSocio),
   FOREIGN KEY(archivosId) REFERENCES Archivos(archivosId)
@@ -238,7 +237,3 @@ CREATE TABLE UsuariosArchivos(
 	ON DELETE CASCADE,
 	UNIQUE(revisor, revisado)
 );
-
-INSERT INTO Usuarios (numSocio, nombreUsuario, contraseña, rol, nombre, apellidos, teléfono, dirección, correo)
-VALUES (-1, '[borrado]', '[borrado]', 'Socio', '[borrado]', '[borrado]', 600000000, '[borrado]', '[borrado]@[borrado].[borrado]');
-
