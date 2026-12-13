@@ -14,3 +14,24 @@ BEGIN
 END //
 
 DELIMITER ;
+
+##### RN-01: Criterio de verificación de material #####
+DELIMITER //
+CREATE OR REPLACE TRIGGER tVerificacionArchivos
+BEFORE UPDATE ON Archivos
+FOR EACH ROW
+BEGIN
+
+    IF NEW.verificado > OLD.verificado THEN
+
+        IF OLD.revisor IS NOT NULL AND OLD.revisor = NEW.revisor THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Un mismo administrador no puede verificar el mismo archivo 2 veces. ';
+        END IF;
+
+        IF NEW.verificado <> OLD.verificado + 1 THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Un archivo debe ser verificado por 2 administradores. ';
+        END IF;
+
+    END IF;
+END //
+DELIMITER ;
