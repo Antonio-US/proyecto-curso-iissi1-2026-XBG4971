@@ -422,7 +422,7 @@ BEGIN
 	WHERE nombreUsuario=pNombreUsuario AND contraseña=pContraseña; 
 
 	IF vNumSocio IS NULL THEN 
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = "Credenciales incorretas. "
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = "Credenciales incorretas. "; 
 	ELSE 
 
 		SET vPermisoId = calcularPermisos(vNumSocio); 
