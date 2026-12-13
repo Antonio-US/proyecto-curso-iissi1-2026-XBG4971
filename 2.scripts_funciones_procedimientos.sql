@@ -721,7 +721,14 @@ END //
 DELIMITER ;
 
 
+##### RN-08: Borrado de peticiones leídas #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pBorradoPeticionesLeidas()
+BEGIN 
 
+	DELETE FROM Peticiones WHERE leido = TRUE AND fechaCreacion <= CURDATE() - INTERVAL 2 MONTH;	
+END //
+DELIMITER ;
 
 ##### RN-09: Borrado de peticiones cumplidas #####
 DELIMITER //
