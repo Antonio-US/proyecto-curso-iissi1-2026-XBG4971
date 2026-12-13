@@ -85,7 +85,20 @@ BEGIN
 	END IF;
 END //
 DELIMITER ;
-
+##### RF-08 Revisión de Archivos #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+revisarArchivo(id INT, archId INT)
+	BEGIN DECLARE w VARCHAR(20);
+		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+		IF(w="Administrador" OR w="Presidente") THEN
+			SELECT * FROM verArchivosComoAdmin WHERE  archivosId=archId;
+		ELSE
+			SELECT * FROM verArchivosComoSocio WHERE  archivosId=archId;
+		END IF;
+	END //
+DELIMITER ;
+	
 ##### RF-09 Verificación de Archivos #####
 	DELIMITER //
 CREATE OR REPLACE PROCEDURE
