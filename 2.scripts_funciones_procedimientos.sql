@@ -575,7 +575,8 @@ BEGIN
     ELSE
 
         IF pEliminar = TRUE THEN
-            DELETE FROM Valoraciones
+            DELETE 
+			FROM Valoraciones
             WHERE valoracionesId = pValoracionesId;
         ELSE
             UPDATE Valoraciones
@@ -585,6 +586,30 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
+
+##### RF-15: Listado de Mentorías #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pListadoMentorias(
+    pNumSocio INT,
+    pEstado ENUM('programada', 'enCurso', 'finalizada')
+)
+BEGIN
+    DECLARE vEsAdmin BOOL;
+
+    SELECT COUNT(*) INTO vEsAdmin
+    FROM Usuarios
+    WHERE numSocio = pNumSocio AND (rol = 'Administrador' OR rol = 'Presidente');
+
+    IF vEsAdmin = FALSE THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores o Presidente.';
+    ELSE
+        SELECT * 
+        FROM Mentorias 
+        WHERE (pEstado IS NULL OR estado = pEstado);
+    END IF;
+END //
+DELIMITER ;
+
 
 ##### RF-18: Gestión de roles y permisos de administradores #####
 DELIMITER //
