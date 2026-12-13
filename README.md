@@ -343,17 +343,17 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 ### 5.1. Diagramas de clases UML
 
-![](ModeladoConceptual.png)
+![](VistaBaseModeladoConceptual.png)
 
 - con restricciones.
 
 #### Vista 1
 
-![](Vista1Restricciones.png)
+![](ModeladoConceptualVista1.png)
 
 #### Vista 2
 
-![](Vista2Restricciones.png)
+![](ModeladoConceptualVista2.png)
 
 ### 5.2. Escenarios de prueba
 
