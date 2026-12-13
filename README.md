@@ -369,8 +369,6 @@ En la vista 1 tenemos dos usuarios, uno socio y otro administrador, ambos tenien
 
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
-## Matriz · A1:AN999
-
 |  | Archivo | Usuario | ListaPermisos | Mentoría | Valoración | Rechazo | Petición | Asignatura | RolUsuario | TipoArchivo | FormatoArchivo | EstadoMentoría | cuentaCon | crea | edita | revisa | descarga | responde | sube | edita | realiza | cambia | recibe | imparte | satisfaceCon | solicitaSobre | utiliza | perteneceA | trataSobre | Restricción 1 | Restricción 2 | Restricción 3 | Restricción 4 | Restricción 5 | Restricción 6 | Restricción 7 | Restricción 8 | Restricción 9 | Restricción 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RI1 | x | x |  |  | x | x |  | x |  | x | x |  |  |  |  | x | x |  | x |  |  |  |  |  |  |  |  | x |  |  |  |  |  |  |  |  |  |  |  |
