@@ -35,3 +35,13 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
+
+DELIMITER //
+CREATE OR REPLACE TRIGGER cambioEstadoMentoría
+BEFORE UPDATE ON Mentorias FOR EACH ROW
+BEGIN
+	IF(NEW.fechaFin IS NOT NULL) THEN
+		SET NEW.estado='finalizada';
+	END IF;
+END //
+DELIMITER ;
