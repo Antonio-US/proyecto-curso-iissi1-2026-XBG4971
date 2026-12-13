@@ -228,6 +228,32 @@ BEGIN
 END //
 DELIMITER ;
 
+##### RF-17 Gestión de Roles y Permisos #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+gestionarPermisos(id INT, idCastigado INT, des BOOL, sub BOOL, eli BOOL, adm BOOL, ver BOOL, reg BOOL, acc BOOL)
+BEGIN
+ 	DECLARE w VARCHAR(20);
+ 	DECLARE v BOOL;
+ 	DECLARE p INT;
+ 	DECLARE l VARCHAR(20);
+ 	SELECT calcularPermisos(id) INTO p;
+ 	SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+ 	SELECT rol INTO l FROM Usuarios WHERE numSocio=idCastigado;
+ 	SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 	IF(v=1 AND w='Administrador' AND l='Socio') THEN
+ 		INSERT INTO ListaPermisos(fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(), des, sub, 0, 0, ver, reg, acc, idCastigado);
+ 		INSERT INTO ListaPermisosUsuarios(numSocio, listaPermisosId) VALUES(idCastigado, calcularPermisos(idCastigado));
+ 	ELSEIF(v=1 AND w='Presidente') THEN
+ 	 	INSERT INTO ListaPermisos(fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(), des, sub, eli, adm, ver, reg, acc, idCastigado);
+ 	 	INSERT INTO ListaPermisosUsuarios(numSocio, listaPermisosId) VALUES(idCastigado, calcularPermisos(idCastigado));
+ 	ELSE
+ 	SIGNAL SQLSTATE '45002' SET MESSAGE_TEXT = 'Operación no soportada';
+	END IF;
+END //
+DELIMITER ;
+
+
 
 
 
