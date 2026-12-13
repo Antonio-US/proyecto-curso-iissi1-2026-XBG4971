@@ -430,7 +430,7 @@ BEGIN
 END // 
 DELIMITER ; 
 
-##### RF-26: Visualización de valoraciones ##### 
+##### RF-25: Visualización de valoraciones ##### 
 DELIMITER // 
 CREATE OR REPLACE PROCEDURE pVisualizacionValoraciones(
 	pNumSocio INT, 
