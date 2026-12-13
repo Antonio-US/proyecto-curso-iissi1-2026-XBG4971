@@ -917,3 +917,11 @@ BEGIN
 	RETURN (SELECT AVG(puntuacion) FROM Valoraciones WHERE archivosId=archId );
 END //
 DELIMITER ;
+##### getnombreusuario #####
+DELIMITER //
+CREATE OR REPLACE FUNCTION
+	getNombreUsuario(id INT) RETURNS VARCHAR(255)
+	BEGIN
+		RETURN (SELECT nombreUsuario FROM usuarios 	WHERE numSocio=id);
+	END //
+DELIMITER ;
