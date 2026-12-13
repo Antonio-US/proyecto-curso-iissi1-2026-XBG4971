@@ -1,10 +1,13 @@
 ##### RF-01: Registro de Usuarios #####
 DELIMITER //
-CREATE OR REPLACE PROCEDURE pRegistrarSocio(pAdminId INT, pNombreUsuario VARCHAR(255), pContraseña VARCHAR(255), pNombre VARCHAR(255), pApellidos VARCHAR(255), pTeléfono INT, pDirección VARCHAR(255), pCorreo VARCHAR(255))
+CREATE OR REPLACE PROCEDURE pRegistrarSocio(pAdminId INT, pNombreUsuario VARCHAR(255), pContraseña VARCHAR(255), pNombre VARCHAR(255), pApellidos VARCHAR(255), pTelefono INT, pDireccion VARCHAR(255), pCorreo VARCHAR(255))
 BEGIN
 	IF 'Administrador' = (SELECT rol FROM Usuarios U WHERE pAdminId = U.numSocio) THEN
-		INSERT INTO Usuarios(nombreUsuario, contraseña, fechaAntigüedad, rol, nombre, apellidos, teléfono, dirección, correo)
-		VALUES (pNombreUsuario, pContraseña, CURDATE(), 'Socio', pNombre, pApellidos, pTeléfono, pDirección, pCorreo);
+		INSERT INTO Usuarios(nombreUsuario, contraseña, rol, nombre, apellidos, telefono, direccion, correo)
+		VALUES (pNombreUsuario, pContraseña, 'Socio', pNombre, pApellidos, pTelefono, pDireccion, pCorreo);
+
+		CALL pCambiarPermisos(pAdminId,(SELECT LAST_INSERT_ID()
+FROM Usuarios),'Socio')
 		
 	ELSE
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
@@ -21,15 +24,15 @@ CREATE OR REPLACE PROCEDURE
  DECLARE w VARCHAR(20);
  DECLARE v BOOL;
  DECLARE p INT;
- 	SELECT calcularPermisos(i) INTO p ;
+ 	SELECT fCalcularPermisos(i) INTO p ;
  	SELECT rol INTO w FROM Usuarios WHERE numSocio=n ;
-	SELECT administración INTO v FROM ListaPermisos WHERE usuario=p;
+	SELECT administracion INTO v FROM ListaPermisos WHERE usuario=p;
  	IF(w!=r AND v=1) THEN # hay que poner insert, y meter listaPermisosId
- 		IF r='Socio' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(), 1,1,0,0,0,0,1,n) ;
+ 		IF r='Socio' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario) VALUES(CURDATE(), 1,1,0,0,0,0,1,n) ;
  				UPDATE Usuarios SET rol='Socio' WHERE numSocio=n;
- 		ELSEIF r='Administrador' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(),1,1,0,1,1,1,1,n) ;
+ 		ELSEIF r='Administrador' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario) VALUES(CURDATE(),1,1,0,1,1,1,1,n) ;
  				UPDATE Usuarios SET rol='Administrador' WHERE numSocio=n;
-		ELSEIF r='Presidente' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(),1,1,1,1,1,1,1,n) ;
+		ELSEIF r='Presidente' THEN INSERT INTO ListaPermisos( fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario) VALUES(CURDATE(),1,1,1,1,1,1,1,n) ;
 				UPDATE Usuarios SET rol='Presidente' WHERE numSocio=n;
 		END IF;
 		INSERT INTO ListaPermisosUsuarios(numSocio, listaPermisosId) VALUES (n, LAST_INSERT_ID());
@@ -62,7 +65,7 @@ BEGIN
 		DELETE FROM Usuarios WHERE numSocio = pUsuarioId;
 	
 	ELSE
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para el presidente';
+		SIGNAL SQLSTATE '45001' SET MESSAGE_TEXT = 'Operación reservada para el presidente';
 	
 	END IF;
 
@@ -71,23 +74,20 @@ DELIMITER ;
 
 
 
-
-
-
 ##### RF-05: Edición de usuarios #####
 DELIMITER //
-CREATE OR REPLACE PROCEDURE pEditarUsuario(pAdminId INT, pUsuarioId INT, pNombreUsuario VARCHAR(255), pContraseña VARCHAR(255), pRol ENUM('Socio', 'Administrador', 'Presidente'),
+CREATE OR REPLACE PROCEDURE pEditarUsuario(pAdminId INT, pUsuarioId INT, pNombreUsuario VARCHAR(255), pContraseña VARCHAR(255),
 pNombre VARCHAR(255), pApellidos VARCHAR(255), pTelefono INT, pDireccion VARCHAR(255), pCorreo VARCHAR(255))
 BEGIN
-	IF fRolUsuario(pAdminId) = 'Administrador' THEN
+	IF (fRolUsuario(pAdminId) = 'Administrador' AND (fRolUsuario(pUsuarioId)='Socio')) THEN
 		UPDATE Usuarios
 			SET nombreUsuario = pNombreUsuario,
 			    contraseña = pContraseña,
-			    rol = pRol,
+			    rol = 'Socio',
 			    nombre = pNombre,
 			    apellidos = pApellidos,
-			    teléfono = pTelefono,
-			    dirección = pDireccion,
+			    telefono = pTelefono,
+			    direccion = pDireccion,
 			    correo = pCorreo
 			WHERE numSocio = pUsuarioId;
 			
@@ -104,12 +104,12 @@ subirArchivo (id INT, forma ENUM('.pdf', '.doc', '.zip', 'png', '.jpg', '.md', '
 BEGIN
 	DECLARE w BOOL;
 	DECLARE P INT;
-	SELECT calcularPermisos(id) INTO p;
+	SELECT fCalcularPermisos(id) INTO p;
 	SELECT subida INTO w FROM ListaPermisos WHERE listaPermisosId=p;
 	IF(w=1) THEN
 		INSERT INTO Archivos ( fechaSubida, formato, direccionArchivo, tamaño, numDescargas, verificado, tipo, asignaturasId, subidor, editor) VALUES(CURDATE(), forma, enlace, peso, 0, 0, clase, asignatura, id, NULL);
 	ELSE
-		SIGNAL SQLSTATE '45001' SET MESSAGE_TEXT = 'Operación no válida';
+		SIGNAL SQLSTATE '45002' SET MESSAGE_TEXT = 'Operación no válida';
 	END IF;
 END //
 DELIMITER ;
@@ -136,9 +136,9 @@ BEGIN
 	DECLARE w VARCHAR(20);
 	DECLARE v BOOL;
 	DECLARE p INT;
-		SELECT calcularPermisos(id) INTO p;
+		SELECT fCalcularPermisos(id) INTO p;
 		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
-		SELECT verificación INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+		SELECT verificacion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
 		IF(v=1 AND (w='Presidente' OR w='Administrador'))THEN 
 			INSERT INTO UsuariosArchivos (revisor, revisado) VALUES (id, archId);
 			UPDATE Archivos SET verificado=verificado+1 WHERE archivosId=archId ;
@@ -158,9 +158,9 @@ CREATE OR REPLACE PROCEDURE
  	DECLARE w VARCHAR(20);
  	DECLARE v BOOL;
  	DECLARE p INT;
- 		SELECT calcularPermisos(id) INTO p;
+ 		SELECT fCalcularPermisos(id) INTO p;
  		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
- 		SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 		SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
  			DELETE FROM Archivos WHERE archivosId=archId;
  		ELSE
@@ -178,9 +178,9 @@ CREATE OR REPLACE PROCEDURE
  	DECLARE w VARCHAR(20);
  	DECLARE v BOOL;
  	DECLARE p INT;
- 		SELECT calcularPermisos(id) INTO p;
+ 		SELECT fCalcularPermisos(id) INTO p;
  		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
- 		SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 		SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
  			UPDATE Archivos SET verificado=0 WHERE archivosId=archId;
 			DELETE FROM Rechazos WHERE archivosId = archId;
@@ -192,12 +192,17 @@ CREATE OR REPLACE PROCEDURE
 
 ##### RF-12: Listado de archivos #####
 DELIMITER //
-CREATE OR REPLACE PROCEDURE pListadoDeArchivos(pNombreAsignatura VARCHAR(255), pAnoCarrera INT, pTitulacion VARCHAR(255), pTipo ENUM('Boletín', 'Teoría', 'Examen'))
+CREATE OR REPLACE PROCEDURE pListadoDeArchivos( id INT, pNombreAsignatura VARCHAR(255), pAnoCarrera INT, pTitulacion VARCHAR(255), pTipo ENUM('Boletín', 'Teoría', 'Examen'))
 BEGIN
-
-	CALL pActualizacionArchivos();
+	DECLARE w VARCHAR(20);
+	DECLARE p BOOL;
+	DECLARE l INT;
+	SELECT fCalcularPermisos(id) INTO l;
+	SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+	SELECT administracion INTO p WHERE ListaPermisosId=l;
 	
-	SELECT Arch.* FROM Asignaturas Asig, Archivos Arch WHERE Arch.asignaturasId = Asig.asignaturasId AND
+	
+SELECT Arch.* FROM Asignaturas Asig, Archivos Arch WHERE Arch.asignaturasId = Asig.asignaturasId AND
 			(pNombreAsignatura IS NULL OR Asig.nombreAsignatura = pNombreAsignatura) AND
 			(pAnoCarrera IS NULL OR Asig.anoCarrera = pAnoCarrera) AND
 			(pTitulacion IS NULL OR Asig.titulacion = pTitulacion) AND
@@ -214,37 +219,37 @@ descargarArchivo(id INT, archId INT, valorar BOOL, reseña VARCHAR(255), puntos 
 BEGIN
  	DECLARE v BOOL;
  	DECLARE p INT;
- 	SELECT calcularPermisos(id) INTO p;
+ 	SELECT fCalcularPermisos(id) INTO p;
 	SELECT descarga INTO v FROM ListaPermisos WHERE listaPermisosId=p;
 	IF(v=1) THEN
 		IF(valorar=1) THEN
 			IF(reseña IS NULL)THEN
 				
 				UPDATE archivos SET numDescargas=numDescargas+1 WHERE archivosId=archId;
-				#CALL crearValoración(id, archId, ".", puntos);
+				CALL crearValoracion(id, archId, ".", puntos);
 			ELSE
 				UPDATE archivos SET numDescargas=numDescargas+1 WHERE archivosId=archId;
-				#CALL crearValoración(id, archId, reseña, puntos);
+				CALL crearValoracion(id, archId, reseña, puntos);
 			END IF;
 		ELSE
 			UPDATE archivos SET numDescargas=numDescargas+1 WHERE archivosId=archId;
 		END IF;
 	ELSE
-	SIGNAL SQLSTATE '45001' SET MESSAGE_TEXT = 'Operación no Válida';
+	SIGNAL SQLSTATE '45002' SET MESSAGE_TEXT = 'Operación no Válida';
 	END IF;
 END //
 DELIMITER ;
 
 
 
-##### RF-14: Creación de Metorías #####
+##### RF-14: Creación de Metorias #####
 DELIMITER //
 CREATE OR REPLACE PROCEDURE pCreacionMentorias(pAdminId INT, pMentorId INT, pMentoradoId INT, pFechaInicio DATE, pFechaFin DATE, pAsignaturaId INT)
 BEGIN
 
 	DECLARE vEstado ENUM('programada','enCurso', 'finalizada');
 
-	IF fNumSocio(pAdminId) = 'Administrador' THEN
+	IF fRolUsuario(pAdminId) = 'Administrador' THEN
 	
 		IF CURDATE() < pFechaInicio THEN
 			SET vEstado = 'programada';
@@ -266,7 +271,7 @@ BEGIN
 	END IF;
 END //
 DELIMITER ;
-##### RF-16 Edición de Mentorías #####
+##### RF-16 Edición de Mentorias #####
 	DELIMITER //
 CREATE OR REPLACE PROCEDURE
 editarMentorias(id INT, mentId INT, fecha DATE)
@@ -274,8 +279,8 @@ BEGIN
 DECLARE w VARCHAR(20);
 DECLARE v BOOL;
 DECLARE p INT;
-SELECT calcularPermisos(id) INTO p;		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
-SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+SELECT fCalcularPermisos(id) INTO p;		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  		IF(v=1 AND (w='Presidente' OR w='Administrador')) THEN 
  			UPDATE Mentorias SET fechaFin=fecha WHERE MentoriasId=mentId;
  		 		ELSE
@@ -293,25 +298,21 @@ BEGIN
  	DECLARE v BOOL;
  	DECLARE p INT;
  	DECLARE l VARCHAR(20);
- 	SELECT calcularPermisos(id) INTO p;
+ 	SELECT fCalcularPermisos(id) INTO p;
  	SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
  	SELECT rol INTO l FROM Usuarios WHERE numSocio=idCastigado;
- 	SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 	SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  	IF(v=1 AND w='Administrador' AND l='Socio') THEN
- 		INSERT INTO ListaPermisos(fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(), des, sub, 0, 0, ver, reg, acc, idCastigado);
- 		INSERT INTO ListaPermisosUsuarios(numSocio, listaPermisosId) VALUES(idCastigado, calcularPermisos(idCastigado));
+ 		INSERT INTO ListaPermisos(fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario) VALUES(CURDATE(), des, sub, 0, 0, ver, reg, acc, idCastigado);
+ 		INSERT INTO ListaPermisosUsuarios(numSocio, listaPermisosId) VALUES(idCastigado, fCalcularPermisos(idCastigado));
  	ELSEIF(v=1 AND w='Presidente') THEN
- 	 	INSERT INTO ListaPermisos(fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES(CURDATE(), des, sub, eli, adm, ver, reg, acc, idCastigado);
- 	 	INSERT INTO ListaPermisosUsuarios(numSocio, listaPermisosId) VALUES(idCastigado, calcularPermisos(idCastigado));
+ 	 	INSERT INTO ListaPermisos(fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario) VALUES(CURDATE(), des, sub, eli, adm, ver, reg, acc, idCastigado);
+ 	 	INSERT INTO ListaPermisosUsuarios(numSocio, listaPermisosId) VALUES(idCastigado, fCalcularPermisos(idCastigado));
  	ELSE
- 	SIGNAL SQLSTATE '45002' SET MESSAGE_TEXT = 'Operación no soportada';
+ 	SIGNAL SQLSTATE '45002' SET MESSAGE_TEXT = 'Operación no Válida';
 	END IF;
 END //
 DELIMITER ;
-
-
-
-
 
 
 ##### RF-31: Edición de peticiones #####
@@ -320,7 +321,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 	pEditarPeticiones(pNumSocio INT, pPeticionesId INT, pArchivosId INT, pCumplida BOOL, pRespuestaAdministrador VARCHAR(255))
 	BEGIN
-		IF (fNumSocio(pNumSocio) <> 'Socio') THEN 
+		IF (fRolUsuario(pNumSocio) <> 'Socio') THEN 
 			
 			IF (pCumplida IS NULL) THEN
 				SET pCumplida = FALSE;
@@ -364,7 +365,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 	pCrearAsignatura(pNumSocio INT, pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
 	BEGIN
-		IF (fNumSocio(pNumSocio) <> 'Socio') THEN 
+		IF (fRolUsuario(pNumSocio) <> 'Socio') THEN 
 			INSERT INTO Asignaturas (nombreAsignatura, titulacion, anoCarrera)
 			VALUES (pNombreAsignatura, pTitulacion, pAnoCarrera);
 		
@@ -382,7 +383,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 	pEditarAsignatura(pNumSocio INT, pAsignaturasId INT, pNombreAsignatura VARCHAR(255), pTitulacion VARCHAR(255), pAnoCarrera INT)
 	BEGIN
-		IF (fNumSocio(pNumSocio) <> 'Socio') THEN 
+		IF (fRolUsuario(pNumSocio) <> 'Socio') THEN 
 			IF (pNombreAsignatura IS NULL) THEN
 				SET pNombreAsignatura = (SELECT nombreAsignatura FROM Asignaturas WHERE asignaturasId = pAsignaturasId) ;
 			END IF;
@@ -422,10 +423,10 @@ BEGIN
 	WHERE nombreUsuario=pNombreUsuario AND contraseña=pContraseña; 
 
 	IF vNumSocio IS NULL THEN 
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = "Credenciales incorretas. "; 
+		SIGNAL SQLSTATE '45004' SET MESSAGE_TEXT = "Credenciales incorretas. "; 
 	ELSE 
 
-		SET vPermisoId = calcularPermisos(vNumSocio); 
+		SET vPermisoId = fCalcularPermisos(vNumSocio); 
 		SELECT acceso INTO vAcceso 
 		FROM listapermisos 
 		WHERE ListaPermisosId = vPermisoId; 
@@ -433,7 +434,7 @@ BEGIN
 		IF vAcceso = 1 THEN 
 			SELECT vNumSocio AS numSocio, pNombreUsuario AS usuario, 'Sesión iniciada. ' AS mensaje; 
 		ELSE 
-			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No tiene permiso de acceso al sistema. '; 
+			SIGNAL SQLSTATE '45005' SET MESSAGE_TEXT = 'No tiene permiso de acceso al sistema. '; 
 		END IF; 
 	END IF; 
 END // 
@@ -458,11 +459,11 @@ BEGIN
 	WHERE archivosId = pArchivosId; 
 	
 	IF vExisteNumSocio = FALSE THEN 
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No existe el usuario. '; 
+		SIGNAL SQLSTATE '45006' SET MESSAGE_TEXT = 'No existe el usuario. '; 
 	END IF; 
 	
 	IF vExisteArchivosId = FALSE THEN 
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No existe el archivo que se intenta visualizar. '; 
+		SIGNAL SQLSTATE '45007' SET MESSAGE_TEXT = 'No existe el archivo que se intenta visualizar. '; 
 	
 	ELSE
 		SELECT reseña, puntuacion 
@@ -493,11 +494,11 @@ BEGIN
     WHERE archivosId = pArchivosId AND verificado >= 2;
 
     IF vExisteUsuario = FALSE THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El usuario indicado no existe. ';
+        SIGNAL SQLSTATE '45006' SET MESSAGE_TEXT = 'El usuario indicado no existe. ';
     ELSEIF vExisteArchivo = FALSE THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El archivo no existe o aún no está verificado. ';
+        SIGNAL SQLSTATE '45007' SET MESSAGE_TEXT = 'El archivo no existe o aún no esta verificado. ';
     ELSEIF pPuntuacion < 0 OR pPuntuacion > 5 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La puntuación debe estar entre 0 y 5. ';
+        SIGNAL SQLSTATE '45008' SET MESSAGE_TEXT = 'La puntuación debe estar entre 0 y 5. ';
     ELSE
         INSERT INTO Valoraciones (puntuacion, reseña, respuestaAdministrador, fechaValoracion, numSocio, descargador, respondedor, archivosId)
         VALUES (pPuntuacion, pReseña, NULL, CURDATE(), pNumSocio, pNumSocio, 1, pArchivosId);
@@ -516,7 +517,7 @@ CREATE OR REPLACE PROCEDURE pRechazoArchivosSubidos(
 BEGIN 
 	DECLARE vArchivoRechazado INT; 
 	DECLARE vEsAdmin BOOL; 
-    DECLARE vTienePermisoVerificación BOOL; 
+    DECLARE vTienePermisoVerificacion BOOL; 
 	
 
 	SELECT archivosId INTO vArchivoRechazado 
@@ -527,23 +528,23 @@ BEGIN
 	FROM Usuarios 
 	WHERE numSocio = pNumSocio AND (rol = 'Administrador' OR rol = 'Presidente'); 
 
-	SELECT verificación INTO vTienePermisoVerificación
+	SELECT verificacion INTO vTienePermisoVerificacion
 	FROM listapermisos 
-	WHERE listaPermisosId = calcularPermisos(pNumSocio); 
+	WHERE listaPermisosId = fCalcularPermisos(pNumSocio); 
 
 	IF vArchivoRechazado IS NOT NULL THEN 
-		IF vEsAdmin = TRUE AND vTienePermisoVerificación = TRUE THEN 
+		IF vEsAdmin = TRUE AND vTienePermisoVerificacion = TRUE THEN 
 			INSERT INTO rechazos(razon, numSocio, archivosId) 
 				VALUES (pRazon, pNumSocio, pArchivoId); 
 				
 				UPDATE archivos 
-				SET verificado = -1, revisor = pNumSocio 
+				SET verificado = verificado -1
 				WHERE archivosId = pArchivoId; 
 		ELSE 
-			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No tiene permiso para redactar un rechazo. '; 
+			SIGNAL SQLSTATE '45009' SET MESSAGE_TEXT = 'No tiene permiso para redactar un rechazo. '; 
 		END IF; 
 	ELSE 
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El archivo no existe. '; 
+		SIGNAL SQLSTATE '45010' SET MESSAGE_TEXT = 'El archivo no existe. '; 
 	END IF; 
 END // 
 DELIMITER ; 
@@ -569,7 +570,7 @@ BEGIN
     WHERE numSocio = pNumSocio AND (rol = 'Administrador' OR rol = 'Presidente');
 
     IF vExisteValoracion = FALSE THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La valoración indicada no existe. ';
+        SIGNAL SQLSTATE '45011' SET MESSAGE_TEXT = 'La valoración indicada no existe. ';
     ELSEIF vEsAdmin = FALSE THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores o Presidente. ';
     ELSE
@@ -587,7 +588,7 @@ BEGIN
 END //
 DELIMITER ;
 
-##### RF-15: Listado de Mentorías #####
+##### RF-15: Listado de Mentorias #####
 DELIMITER //
 CREATE OR REPLACE PROCEDURE pListadoMentorias(
     pNumSocio INT,
@@ -637,16 +638,16 @@ BEGIN
     WHERE numSocio = pAdminId AND rol = 'Administrador';
 
     IF vEsPresidente = FALSE THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación exclusiva del Presidente. ';
+        SIGNAL SQLSTATE '45001' SET MESSAGE_TEXT = 'Operación exclusiva del Presidente. ';
     ELSEIF vEsAdmin = FALSE THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El usuario indicado no existe o no tiene rol de Administrador. ';
+        SIGNAL SQLSTATE '45067' SET MESSAGE_TEXT = 'El usuario indicado no existe o no tiene rol de Administrador. ';
     ELSE
 
-        INSERT INTO ListaPermisos (fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario)
+        INSERT INTO ListaPermisos (fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario)
         VALUES (CURDATE(), pDescarga, pSubida, pEliminacion, pAdministracion, pVerificacion, pRegistro, pAcceso, pAdminId);
 
         INSERT INTO ListaPermisosUsuarios (numSocio, listaPermisosId)
-        VALUES (pAdminId, calcularPermisos(pAdminId));
+        VALUES (pAdminId, fCalcularPermisos(pAdminId));
     END IF;
 END //
 DELIMITER ;
@@ -665,9 +666,9 @@ BEGIN
     WHERE numSocio = pPresidenteId AND rol = 'Presidente';
 
     IF vEsPresidente = FALSE THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para el Presidente. ';
+        SIGNAL SQLSTATE '45001' SET MESSAGE_TEXT = 'Operación reservada para el Presidente. ';
     ELSE
-        SELECT numSocio, nombreUsuario, rol, nombre, apellidos, teléfono, dirección, correo
+        SELECT numSocio, nombreUsuario, rol, nombre, apellidos, telefono, direccion, correo
         FROM Usuarios
         WHERE (pNumSocioAdmin IS NULL OR numSocio = pNumSocioAdmin);
     END IF;
@@ -687,7 +688,7 @@ CREATE OR REPLACE FUNCTION
 		);
 	END //
 DELIMITER ;
-##### Función calcularPermisos te devuelve el id de listaPermisos más reciente dado un numSocio #####
+##### Función fCalcularPermisos te devuelve el id de listaPermisos mas reciente dado un numSocio #####
 DELIMITER //
 CREATE OR REPLACE FUNCTION
 	fCalcularPermisos(id INT) RETURNS INT
@@ -712,10 +713,10 @@ suspensionCuentasSocio()
 BEGIN
 	IF (MONTH(CURDATE())=9 AND DAY(CURDATE())=1) THEN
 		
-		INSERT INTO listapermisos (fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario)
-		SELECT CURDATE(), lp.descarga, lp.subida, lp.eliminación, lp.administración, lp.verificación, lp.registro, 0, u.numSocio
+		INSERT INTO listapermisos (fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario)
+		SELECT CURDATE(), lp.descarga, lp.subida, lp.eliminacion, lp.administracion, lp.verificacion, lp.registro, 0, u.numSocio
 		FROM usuarios u
-		JOIN listapermisos lp ON lp.listaPermisosId=calcularPermisos(u.numSocio) WHERE u.rol='Socio';
+		JOIN listapermisos lp ON lp.listaPermisosId=fCalcularPermisos(u.numSocio) WHERE u.rol='Socio';
 	END IF;
 END //
 DELIMITER ;
@@ -733,10 +734,10 @@ DELIMITER ;
 
 ##### RN-06: Actualización de archivos #####
 DELIMITER //
-CREATE OR REPLACE PROCEDURE pActualizacionArchivos()
+CREATE OR REPLACE PROCEDURE pActualizacionArchivos(pNumSocio INT)
 BEGIN
 
-	IF MONTH(CURDATE()) >= 9 AND DAY(CURDATE()) >= 1 THEN
+	IF (MONTH(CURDATE()) >= 9 AND DAY(CURDATE()) >= 1) AND (fRolUsuario() = 'Presidente') THEN
 		UPDATE Archivos A, Valoraciones V SET A.numDescargas = 0, V.puntuacion = 0 WHERE A.verificado = 1 AND A.archivosId = V.archivosId;
 	
 	END IF;
@@ -744,7 +745,7 @@ END //
 DELIMITER ;
 
 
-##### RN-08: Borrado de peticiones leídas #####
+##### RN-08: Borrado de peticiones leidas #####
 DELIMITER //
 CREATE OR REPLACE PROCEDURE pBorradoPeticionesLeidas()
 BEGIN 
@@ -764,44 +765,30 @@ END //
 DELIMITER ;
 
 
-
-
-
-##### Actualización de "estado" de Mentorías #####
-DELIMITER //
-CREATE OR REPLACE PROCEDURE pActualizacionEstadoMentorias()
-BEGIN
-
-	UPDATE Mentorias SET estado = 'programada' WHERE CURDATE() < fechaInicio;
-	UPDATE Mentorias SET estado = 'finalizada' WHERE (fechaFin < CURDATE()) AND (fechaFin IS NOT NULL);
-	UPDATE Mentorias SET estado = 'enCurso' WHERE ((fechaInicio < CURDATE()) AND (CURDATE() < fechaFin)) OR ((fechaInicio < CURDATE()) AND (fechaFin IS NULL));
-	
-END //
-DELIMITER ;
-
 ##### RF-02: Consulta datos de socios #####
 DELIMITER //
-CREATE OR REPLACE PROCEDURE pConsultarDatosSocios(pAdminId INT, pNombre VARCHAR(255), pApellidos VARCHAR(255))
+CREATE OR REPLACE PROCEDURE pConsultarDatosSocios(pNumSocio INT, pNombre VARCHAR(255), pApellidos VARCHAR(255))
 BEGIN
-	
-	IF pNombre IS NULL AND pApellidos IS NULL THEN
-		SELECT numSocio, nombreUsuario, nombre, apellidos, telefono, direccion, correo FROM Usuarios;
+	IF (pNombre= (SELECT nombre FROM Usuarios WHERE pNumSocio = numSocio) AND pApellidos = (SELECT apellidos FROM Usuarios WHERE pNumSocio = numSocio)) THEN
+
+		SELECT * FROM USUARIOS WHERE pNumSocio = numSocio;
+	ELSEIF (fRolUsuario(pNumSocio) <> 'Socio') THEN
+		IF pNombre IS NULL AND pApellidos IS NULL THEN
+			SELECT * FROM verUsuariosComoSocio;
 			
-	ELSEIF pNombre IS NULL AND pApellidos IS NOT NULL THEN
-		SELECT numSocio, nombreUsuario, nombre, apellidos, telefono, direccion, correo FROM Usuarios U WHERE U.apellidos = pApellidos;
+		ELSEIF pNombre IS NULL AND pApellidos IS NOT NULL THEN
+			SELECT * FROM verUsuariosComoSocio U WHERE U.apellidos = pApellidos;
 			
-	ELSEIF pNombre IS NOT NULL AND pApellidos IS NULL THEN
-		SELECT numSocio, nombreUsuario, nombre, apellidos, telefono, direccion, correo FROM Usuarios U WHERE U.nombre = pNombre;
+		ELSEIF pNombre IS NOT NULL AND pApellidos IS NULL THEN
+			SELECT * FROM verUsuariosComoSocio U WHERE U.nombre = pNombre;
 		
-	ELSE
-		SELECT numSocio, nombreUsuario, nombre, apellidos, telefono, direccion, correo FROM Usuarios U WHERE U.nombre = pNombre AND U.apellidos = pApellidos;
+		ELSE
+			SELECT * FROM verUsuariosComoSocio U WHERE U.nombre = pNombre AND U.apellidos = pApellidos;
 		
+		END IF;
 	END IF;
 END //
 DELIMITER ;
-
-
-
 
 
 
@@ -871,7 +858,6 @@ DELIMITER ;
 
 ##### RF-33: Consulta de rechazos #####
 
-
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE
@@ -886,6 +872,8 @@ CREATE OR REPLACE PROCEDURE
 			SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación no permitida';
 			
 		END IF;
+END //
+DELIMITER ;
 ##### RF-28: Borrado de Valoraciones #####
 	DELIMITER //
 CREATE OR REPLACE PROCEDURE
@@ -894,9 +882,9 @@ CREATE OR REPLACE PROCEDURE
  	DECLARE w VARCHAR(20);
  	DECLARE v BOOL;
  	DECLARE p INT;
- 		SELECT calcularPermisos(id) INTO p;
+ 		SELECT fCalcularPermisos(id) INTO p;
  		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
- 		SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 		SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
  			DELETE FROM Valoraciones WHERE valoracionesId=valId;
  		ELSE
@@ -917,6 +905,7 @@ BEGIN
 	RETURN (SELECT AVG(puntuacion) FROM Valoraciones WHERE archivosId=archId );
 END //
 DELIMITER ;
+
 ##### getnombreusuario #####
 DELIMITER //
 CREATE OR REPLACE FUNCTION
