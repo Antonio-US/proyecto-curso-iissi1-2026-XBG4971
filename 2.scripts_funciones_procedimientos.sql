@@ -914,6 +914,6 @@ DELIMITER //
 CREATE OR REPLACE FUNCTION
 calcularValorMedio(archId INT) RETURNS DOUBLE
 BEGIN
-	RETURN (SELECT AVG(puntuacion) FROM Valoraciones WHERE archivosId=archId;
+	RETURN (SELECT AVG(puntuacion) FROM Valoraciones WHERE archivosId=archId );
 END //
 DELIMITER ;
