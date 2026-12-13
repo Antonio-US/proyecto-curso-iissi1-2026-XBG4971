@@ -720,6 +720,16 @@ BEGIN
 END //
 DELIMITER ;
 
+##### RN-05 Limpieza de archivos #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE
+limpiezaDeArchivosAntiguos(des INT, umbral DOUBLE)
+BEGIN
+	IF (MONTH(CURDATE())=9 AND DAY(CURDATE())=1) THEN
+		DELETE FROM Archivos WHERE (numDescargas<des OR calcularValorMedio(archivosId)<umbral) AND DATEDIFF(CURDATE(), fechaSubida)>732 ;
+	END IF;
+END //
+DELIMITER ;
 
 ##### RN-06: Actualización de archivos #####
 DELIMITER //
@@ -899,3 +909,11 @@ DELIMITER ;
 END//
 DELIMITER ;
 
+#####Función que calcula la puntuación media de un archivo#####
+DELIMITER //
+CREATE OR REPLACE FUNCTION
+calcularValorMedio(archId INT) RETURNS DOUBLE
+BEGIN
+	RETURN (SELECT AVG(puntuacion) FROM Valoraciones WHERE archivosId=archId;
+END //
+DELIMITER ;
