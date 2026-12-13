@@ -586,6 +586,45 @@ BEGIN
 END //
 DELIMITER ;
 
+##### RF-18: Gestión de roles y permisos de administradores #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pGestionarPermisosAdmin(
+    pPresidenteId INT,
+    pAdminId INT,
+    pDescarga BOOL,
+    pSubida BOOL,
+    pEliminacion BOOL,
+    pAdministracion BOOL,
+    pVerificacion BOOL,
+    pRegistro BOOL,
+    pAcceso BOOL
+)
+BEGIN
+    DECLARE vEsPresidente BOOL;
+    DECLARE vEsAdmin BOOL;
+
+    SELECT COUNT(*) INTO vEsPresidente
+    FROM Usuarios
+    WHERE numSocio = pPresidenteId AND rol = 'Presidente';
+
+    SELECT COUNT(*) INTO vEsAdmin
+    FROM Usuarios
+    WHERE numSocio = pAdminId AND rol = 'Administrador';
+
+    IF vEsPresidente = FALSE THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación exclusiva del Presidente. ';
+    ELSEIF vEsAdmin = FALSE THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El usuario indicado no existe o no tiene rol de Administrador. ';
+    ELSE
+
+        INSERT INTO ListaPermisos (fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario)
+        VALUES (CURDATE(), pDescarga, pSubida, pEliminacion, pAdministracion, pVerificacion, pRegistro, pAcceso, pAdminId);
+
+        INSERT INTO ListaPermisosUsuarios (numSocio, listaPermisosId)
+        VALUES (pAdminId, calcularPermisos(pAdminId));
+    END IF;
+END //
+DELIMITER ;
 
 ##### Funcion fAsignaturasId te devuelve el id de Asignatuas con el nombre fNombreAsignatura  #####
 
