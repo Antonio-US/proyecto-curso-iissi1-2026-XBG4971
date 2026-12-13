@@ -394,9 +394,6 @@ CREATE OR REPLACE PROCEDURE
 END//
 DELIMITER ;
 
-
-
-
 ##### RF-06: Login de Usuarios. #####
 DELIMITER // 
 CREATE OR REPLACE PROCEDURE pLoginUsuario(
@@ -461,6 +458,39 @@ BEGIN
 		WHERE archivosId = pArchivosId; 
 	END IF; 
 END // 
+DELIMITER ;
+
+##### RF-24: Valoración de archivos #####
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pValorarArchivo(
+    pNumSocio INT,
+    pArchivosId INT,
+    pPuntuacion INT,
+    pReseña VARCHAR(255)
+)
+BEGIN
+    DECLARE vExisteUsuario BOOL;
+    DECLARE vExisteArchivo BOOL;
+
+    SELECT COUNT(*) INTO vExisteUsuario
+    FROM Usuarios
+    WHERE numSocio = pNumSocio;
+
+    SELECT COUNT(*) INTO vExisteArchivo
+    FROM Archivos
+    WHERE archivosId = pArchivosId AND verificado >= 2;
+
+    IF vExisteUsuario = FALSE THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El usuario indicado no existe. ';
+    ELSEIF vExisteArchivo = FALSE THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El archivo no existe o aún no está verificado. ';
+    ELSEIF pPuntuacion < 0 OR pPuntuacion > 5 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La puntuación debe estar entre 0 y 5. ';
+    ELSE
+        INSERT INTO Valoraciones (puntuacion, reseña, respuestaAdministrador, fechaValoracion, numSocio, descargador, respondedor, archivosId)
+        VALUES (pPuntuacion, pReseña, NULL, CURDATE(), pNumSocio, pNumSocio, 1, pArchivosId);
+    END IF;
+END //
 DELIMITER ;
 
 ##### RF-32: Rechazo de archivos subidos. #####
