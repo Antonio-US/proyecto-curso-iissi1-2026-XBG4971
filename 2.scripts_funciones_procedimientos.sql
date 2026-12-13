@@ -195,6 +195,33 @@ END //
 DELIMITER ;
 
 
+#####RF-13 Descarga de Archivos #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+descargarArchivo(id INT, archId INT, valorar BOOL, reseña VARCHAR(255), puntos INT)
+BEGIN
+ 	DECLARE v BOOL;
+ 	DECLARE p INT;
+ 	SELECT calcularPermisos(id) INTO p;
+	SELECT descarga INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+	IF(v=1) THEN
+		IF(valorar=1) THEN
+			IF(reseña IS NULL)THEN
+				
+				UPDATE archivos SET numDescargas=numDescargas+1 WHERE archivosId=archId;
+				#CALL crearValoración(id, archId, ".", puntos);
+			ELSE
+				UPDATE archivos SET numDescargas=numDescargas+1 WHERE archivosId=archId;
+				#CALL crearValoración(id, archId, reseña, puntos);
+			END IF;
+		ELSE
+			UPDATE archivos SET numDescargas=numDescargas+1 WHERE archivosId=archId;
+		END IF;
+	ELSE
+	SIGNAL SQLSTATE '45001' SET MESSAGE_TEXT = 'Operación no Válida';
+	END IF;
+END //
+DELIMITER ;
 
 
 
