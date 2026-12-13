@@ -39,7 +39,19 @@ CREATE OR REPLACE PROCEDURE
 	END IF;
 END//
 DELIMITER ;
+##### Función de calcular antigüedad de usuario#####
 
+DELIMITER //
+CREATE OR REPLACE FUNCTION 
+calcularAntiguedad(id INT) RETURNS INT
+BEGIN
+	DECLARE w INT;
+	DECLARE P DATE;
+	SELECT MIN(listaPermisosId) INTO w FROM ListaPermisos WHERE usuario=id;
+	SELECT fechaCambio INTO p FROM ListaPermisos WHERE listaPermisosId=w;
+	RETURN DATEDIFF(CURDATE(), p);
+END //
+DELIMITER ;
 
 ##### RF-04: Borrado de socios #####
 DELIMITER //
