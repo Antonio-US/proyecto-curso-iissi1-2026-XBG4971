@@ -13,7 +13,6 @@ DROP TABLE IF EXISTS ListaPermisos;
 DROP TABLE IF EXISTS Usuarios;
 
 
-
 CREATE TABLE Usuarios(
   numSocio INT NOT NULL AUTO_INCREMENT,
   nombreUsuario VARCHAR(255) NOT NULL,
@@ -21,18 +20,16 @@ CREATE TABLE Usuarios(
   rol ENUM('Socio', 'Administrador', 'Presidente') NOT NULL DEFAULT 'Socio',
   nombre VARCHAR(255) NOT NULL,
   apellidos VARCHAR(255) NOT NULL,
-  teléfono INT NOT NULL,
-  dirección VARCHAR(255) NOT NULL,
+  telefono INT NOT NULL,
+  direccion VARCHAR(255) NOT NULL,
   correo VARCHAR(255) NOT NULL,
   CHECK(correo LIKE '%_@_%._%'),
-  CONSTRAINT telefonosValidos CHECK(teléfono >= 600000000 AND teléfono <= 999999999),
+  CONSTRAINT telefonosValidos CHECK(telefono >= 600000000 AND telefono <= 999999999),
   CONSTRAINT contraseñaValida CHECK(CHAR_LENGTH(contraseña) >= 8),
   PRIMARY KEY(numSocio),
   UNIQUE(correo),
-  UNIQUE(teléfono)
+  UNIQUE(telefono)
 );
-
-
 
 
 CREATE TABLE ListaPermisos(
@@ -40,9 +37,9 @@ CREATE TABLE ListaPermisos(
   fechaCambio DATE NOT NULL DEFAULT CURDATE(),
   descarga BOOL NOT NULL DEFAULT 1,
   subida BOOL NOT NULL DEFAULT 0,
-  eliminación BOOL NOT NULL DEFAULT 0, 
-  administración BOOL NOT NULL DEFAULT 0,
-  verificación BOOL NOT NULL DEFAULT 0,
+  eliminacion BOOL NOT NULL DEFAULT 0, 
+  administracion BOOL NOT NULL DEFAULT 0,
+  verificacion BOOL NOT NULL DEFAULT 0,
   registro BOOL NOT NULL DEFAULT 0,
   acceso BOOL NOT NULL DEFAULT 1,
   usuario INT NOT NULL,
@@ -53,8 +50,6 @@ CREATE TABLE ListaPermisos(
 );
 
 
-
-
 CREATE TABLE Asignaturas(
   asignaturasId INT NOT NULL AUTO_INCREMENT,
   nombreAsignatura VARCHAR(255) NOT NULL,
@@ -63,7 +58,6 @@ CREATE TABLE Asignaturas(
   CHECK (anoCarrera>=1 AND anoCarrera<=4),
   PRIMARY KEY(asignaturasId)
 );
-
 
 
 CREATE TABLE Archivos(
@@ -104,7 +98,6 @@ CREATE TABLE Rechazos(
 );
 
 
-
 CREATE TABLE Mentorias(
   mentoriasId INT NOT NULL AUTO_INCREMENT,
   fechaFin DATE ,
@@ -122,7 +115,6 @@ CREATE TABLE Mentorias(
 );
 
 
-
 CREATE TABLE ArchivosMentorias(
   archivosMentoriasId INT NOT NULL AUTO_INCREMENT,
   archivosId INT NOT NULL,
@@ -134,7 +126,6 @@ CREATE TABLE ArchivosMentorias(
 		ON DELETE CASCADE,
   UNIQUE(archivosId, mentoriasId)
 );
-
 
 
 CREATE TABLE Valoraciones(
@@ -152,7 +143,8 @@ CREATE TABLE Valoraciones(
   PRIMARY KEY(valoracionesId),
   FOREIGN KEY(descargador) REFERENCES Usuarios(numSocio)
 		ON DELETE CASCADE,
-  FOREIGN KEY(respondedor) REFERENCES Usuarios(numSocio),
+  FOREIGN KEY(respondedor) REFERENCES Usuarios(numSocio)
+ON DELETE SET NULL,
   FOREIGN KEY(archivosId) REFERENCES Archivos(archivosId)
 		ON DELETE CASCADE,
   UNIQUE(descargador, respondedor, archivosId)
@@ -165,21 +157,22 @@ CREATE TABLE Peticiones(
   asunto VARCHAR(255) NOT NULL,
   mensajeUsuario VARCHAR(255) NOT NULL,
   formato ENUM('.pdf', '.doc', '.zip', 'png', '.jpg', '.md', '.txt', '.py', '.java') NOT NULL,
-  fechaCreacion DATE NOT NULL,
   leido BOOL DEFAULT 0 NOT NULL,
   respuestaAdministrador VARCHAR(255),
+  fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
   cumplida BOOL DEFAULT 0 NOT NULL,
   peticionador INT NOT NULL,
   archivosId INT,
   asignaturasId INT NOT NULL,
+
   PRIMARY KEY(peticionesId),
-  FOREIGN KEY(peticionador) REFERENCES Usuarios(numSocio),
+  FOREIGN KEY(peticionador) REFERENCES Usuarios(numSocio)
+ON DELETE CASCADE,
   FOREIGN KEY(archivosId) REFERENCES Archivos(archivosId)
 		ON DELETE SET NULL,
   FOREIGN KEY(asignaturasId) REFERENCES Asignaturas(asignaturasId),
   CONSTRAINT camposNoVacios CHECK(asunto <> '' AND mensajeUsuario <> '' AND formato <> '' AND respuestaAdministrador <> '')
 );
-
 
 
 CREATE TABLE UsuariosPeticiones(
@@ -237,3 +230,6 @@ CREATE TABLE UsuariosArchivos(
 	ON DELETE CASCADE,
 	UNIQUE(revisor, revisado)
 );
+
+INSERT INTO Usuarios (numSocio, nombreUsuario, contraseña, rol, nombre, apellidos, telefono, direccion, correo)
+VALUES (-1, '[borrado]', '[borrado]', 'Socio', '[borrado]', '[borrado]', 600000000, '[borrado]', '[borrado]@[borrado].[borrado]');
