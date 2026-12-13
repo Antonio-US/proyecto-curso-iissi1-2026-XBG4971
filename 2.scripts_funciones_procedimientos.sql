@@ -227,6 +227,23 @@ BEGIN
 	END IF;
 END //
 DELIMITER ;
+##### RF-16 Edición de Mentorías #####
+	DELIMITER //
+CREATE OR REPLACE PROCEDURE
+editarMentorias(id INT, mentId INT, fecha DATE)
+BEGIN
+DECLARE w VARCHAR(20);
+DECLARE v BOOL;
+DECLARE p INT;
+SELECT calcularPermisos(id) INTO p;		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+SELECT administración INTO v FROM ListaPermisos WHERE listaPermisosId=p;
+ 		IF(v=1 AND (w='Presidente' OR w='Administrador')) THEN 
+ 			UPDATE Mentorias SET fechaFin=fecha WHERE MentoriasId=mentId;
+ 		 		ELSE
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Operación reservada para Administradores';
+	END IF;
+END //
+DELIMITER ;
 
 ##### RF-17 Gestión de Roles y Permisos #####
 	DELIMITER //
