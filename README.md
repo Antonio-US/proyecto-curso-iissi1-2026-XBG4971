@@ -361,10 +361,14 @@ Como socio quiero poder ver los rechazos sobre mis archivos subidos a la aplicac
 
 #### Vista 1
 
-![](Vista1Objetos.png)
+![](DiagramaObjetosVista1.png)
 
-En la vista 1 tenemos dos usuarios, uno socio y otro administrador, ambos teniendo un perfil con datos completos y coherentes. Vemos que el socio cuenta con datos personales privados, y además descarga un archivo que está con visibilidad público ya que su atributo verificado ha sido incrementado por dos administradores, por tanto es apto para el uso. Sin embargo, el socio sube un archivo que incumple la normativa, por lo que es justificadamente rechazado por un administrador, y se niegan al usuario socio los permisos de subida y descarga, que se ponen a 0.
+En la vista 1 tenemos dos usuarios, uno socio y otro administrador, ambos teniendo un perfil con datos completos y coherentes. Vemos que el socio cuenta con datos personales privados, y además descarga un archivo que está con visibilidad público ya que su atributo verificado ha sido incrementado por dos administradores, por tanto es apto para el uso. El socio realiza una valoración positiva sobre el archivo y hace una petición que el administrador lee, cumple y notifica al socio, todo esto ocurre antes de la llegada del nuevo curso académico, que se considera el 1 de septiembre. Como podemos observar, los archivos cuentan con uno de algunos formatos que soporta la aplicación.
 
+#### Vista 2
+![](DiagramaObjetosVista2.png)
+
+En la vista 2 tenemos los mismos usuarios, ahora en la situación de después de la llegada del siguiente curso académico que para este ejemplo es el curso 2027/28, las peticiones se eliminan del sistema pasado un mes de su cumplimiento (o dos de su lectura), el archivo descargado por el socio en un primer lugar resetea tanto el numero de descargas como las valoraciones asignadas, y continúa en el sistema por haber superado un cierto umbral de descargas aunque el otro archivo subido por el administrador para satisfacer una petición no ha cumplido con los mínimos y ha sido borrado del sistema. El acceso a la aplicación de los socios ha sido negado automáticamente, y se recuperará tras darse de nuevo de alta.
 ## 6. Matrices de trazabilidad
 
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
@@ -422,32 +426,32 @@ En la vista 1 tenemos dos usuarios, uno socio y otro administrador, ambos tenien
 
 ## 7. Modelo relacional en 3FN
 
-Usuarios(numSocio, nombreUsuario, contraseña, rol:rolUsuario, nombre, apellidos, teléfono, dirección, correo)\
+Usuarios(numSocio, nombreUsuario, contrasena, rol:rolUsuario, nombre, apellidos, telefono, direccion, correo)\
 PK(numSocio)\
 AK(correo)\
 AK(teléfono)
 
-ListaPermisos(listaPermisosId, fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario)\
+ListaPermisos(listaPermisosId, fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario)\
 PK(listaPermisosId)\
 FK(usuario)/Usuarios
 
 Asignaturas(asignaturasId, nombreAsignatura, titulacion, anoCarrera)\
 PK(asignaturasId)
 
-Archivos(archivosId, fechaSubida, formato:FormatoArchivo, direccionArchivo, tamaño, numDescargas, verificación, tipo, asignaturasId, subidor, editor, revisor)\
+Archivos(archivosId, fechaSubida, formato:FormatoArchivo, direccionArchivo, tamano, numDescargas, verificado, tipo, asignaturasId, subidor, editor)\
 PK(archivosId)\
 FK(asignaturasId)/Asignaturas\
 FK(subidor)/Usuarios\
 FK(editor)/Usuarios\
-FK(revisor)/Usuarios
 
-Rechazos(razón, rechazosId, numSocio, archivosId)\
+
+Rechazos(rechazosId, razon, numSocio, archivosId)\
 PK(rechazosId)\
 FK (numSocio)/Usuarios\
 FK(archivosId)/Archivos\
 AK(numSocio, archivosId)
 
-Mentorías(mentoríasId, fechaFin, fechaInicio, asignaturasId, usuarioMentor, usuarioMentorado, estado:EstadoMentoria)\
+Mentorias(mentoriasId, fechaFin, fechaInicio, asignaturasId, usuarioMentor, usuarioMentorado, estado:EstadoMentoria)\
 PK(mentoríasId)\
 FK(asignaturasId)/Asignaturas\
 FK(usuarioMentor)/Usuarios\
@@ -462,12 +466,12 @@ AK(archivosId, mentoriasId)
 
 
 
-Valoraciones(valoracionesId, puntuacion, reseña, respuestaAdministrador, fechaValoración, descargador, respondedor, archivosId)\
+Valoraciones(valoracionesId, puntuacion, resena, respuestaAdministrador, fechaValoracion, descargador, respondedor, archivosId)\
 PK(valoracionesId)\
-Fk(descargador)/Usuarios\
+FK(descargador)/Usuarios\
 FK(respondedor)/Usuarios\
 FK(archivosId)/Archivos\
-AK(descargador, respondedor, archivosId)
+AK(descargador, archivosId)
 
 UsuariosUsuarios(usuariosUsuariosId, editor, editado)\
 PK(usuariosUsuariosId)\
@@ -482,10 +486,9 @@ FK(listaPermisosId)/ListaPermisos\
 AK(numSocio, listaPermisosId)
 
 
-Peticiones(peticionesId, asunto, mensajeUsuario, formato:FormatoArchivo, fechaCreacion, leido, respuestaAdministrador, fechaCreacion, cumplida, peticionador,respondedor, archivosId, asignaturasId)\
+Peticiones(peticionesId, asunto, mensajeUsuario, formato:FormatoArchivo, fechaCreacion, leido, respuestaAdministrador, fechaCreacion, cumplida, peticionador, archivosId, asignaturasId)\
 PK(peticionesId)\
 FK(peticionador)/Usuarios\
-FK(respondedor)/Usuarios\
 FK(archivosId)/Archivos\
 FK(asignaturasId)/Asignaturas
 
