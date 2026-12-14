@@ -1,5 +1,4 @@
-
-INSERT INTO Usuarios (nombreUsuario, contraseña, rol, nombre, apellidos, teléfono, dirección, correo) VALUES
+INSERT INTO Usuarios (nombreUsuario, contrasena, rol, nombre, apellidos, telefono, direccion, correo) VALUES
 ('carlos_presi', 'PresiETSII26', 'Presidente', 'Carlos', 'Mendoza Ruiz', 611222333, 'Av. Reina Mercedes 12, Sevilla', 'carlos.mendoza@etsii.us.es'),
 ('laura_admin', 'AdminETSII26', 'Administrador', 'Laura', 'Gómez Navarro', 622333444, 'C/ Tarfia 8, Sevilla', 'laura.gomez@etsii.us.es'),
 ('javi_socio', 'SocioJavi26', 'Socio', 'Javier', 'Domínguez Pérez', 633444555, 'Av. de la Palmera 45, Sevilla', 'javier.dominguez@alum.us.es'),
@@ -7,7 +6,7 @@ INSERT INTO Usuarios (nombreUsuario, contraseña, rol, nombre, apellidos, teléf
 ('alex_socio', 'SocioAlex26', 'Socio', 'Alejandro', 'Torres Vega', 655666777, 'Av. Ramón y Cajal 19, Sevilla', 'alejandro.torres@alum.us.es');
 
 
-INSERT INTO ListaPermisos (fechaCambio, descarga, subida, eliminación, administración, verificación, registro, acceso, usuario) VALUES
+INSERT INTO ListaPermisos (fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario) VALUES
 ('2026-09-15', 1, 1, 1, 1, 1, 1, 1, 1), 
 ('2026-09-15', 1, 1, 0, 1, 1, 1, 1, 2), 
 ('2026-09-20', 1, 1, 0, 0, 0, 0, 1, 3), 
@@ -25,10 +24,10 @@ INSERT INTO Asignaturas (nombreAsignatura, titulacion, anoCarrera) VALUES
 ('Bioinformática', 'Grado en Ingeniería de la Salud', 3);
 
 
-INSERT INTO Archivos (fechaSubida, formato, direccionArchivo, tamaño, numDescargas, verificado, tipo, asignaturasId, subidor, editor) VALUES
-('2026-10-10', '.pdf', '/repositorio/teoria_tema1_fp.pdf', '4.2MB', 18, 3, 'Teoría', 1, 3, NULL),
-('2026-11-04', '.pdf', '/repositorio/ejercicios_tema2_so.pdf', '2.6MB', 25, 2, 'Boletín', 5, 4, 2),
-('2026-11-18', '.pdf', '/repositorio/examen_2425_p1_adda.pdf', '1.8MB', 42, 4, 'Examen', 2, 5, NULL),
+INSERT INTO Archivos (fechaSubida, formato, direccionArchivo, tamano, numDescargas, verificado, tipo, asignaturasId, subidor, editor) VALUES
+('2026-10-10', '.pdf', '/repositorio/teoria_tema1_fp.pdf', '4.2MB', 18, 2, 'Teoría', 1, 3, NULL),
+('2026-11-04', '.pdf', '/repositorio/ejercicios_tema2_so.pdf', '2.6MB', 25, 1, 'Boletín', 5, 4, 2),
+('2026-11-18', '.pdf', '/repositorio/examen_2425_p1_adda.pdf', '1.8MB', 42, 2, 'Examen', 2, 5, NULL),
 ('2026-12-02', '.pdf', '/repositorio/vivaerbeti.pdf', '0.9MB', 0, -1, 'Boletín', 3, 3, NULL);
 
 
@@ -55,8 +54,8 @@ INSERT INTO ArchivosMentorias (archivosId, mentoriasId) VALUES
 (1, 2);
 
 
-INSERT INTO Valoraciones (puntuacion, reseña, respuestaAdministrador, fechaValoracion, numSocio, descargador, respondedor, archivosId) VALUES
-(4, 'Muy útil', '¡Gracias por tu valoración!', '2026-11-25', 4, 4, 2, 3);
+INSERT INTO Valoraciones (puntuacion, resena, respuestaAdministrador, fechaValoracion, descargador, respondedor, archivosId) VALUES
+(4, 'Muy útil', '¡Gracias por tu valoración!', '2026-11-25', 4, 2, 3);
 
 
 INSERT INTO Peticiones (asunto, mensajeUsuario, formato, fechaCreacion, leido, respuestaAdministrador, cumplida, peticionador, archivosId, asignaturasId) VALUES
