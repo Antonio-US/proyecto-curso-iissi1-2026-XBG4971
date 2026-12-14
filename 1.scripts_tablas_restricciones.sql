@@ -1,8 +1,8 @@
 DROP TABLE IF EXISTS UsuariosArchivos;
-DROP TABLE IF EXISTS UsuariosPeticiones;
-DROP TABLE IF EXISTS Peticiones;
-DROP TABLE IF EXISTS ListaPermisosUsuarios;
 DROP TABLE IF EXISTS UsuariosUsuarios;
+DROP TABLE IF EXISTS UsuariosPeticiones;
+DROP TABLE IF EXISTS ListaPermisosUsuarios;
+DROP TABLE IF EXISTS Peticiones;
 DROP TABLE IF EXISTS Valoraciones;
 DROP TABLE IF EXISTS ArchivosMentorias;
 DROP TABLE IF EXISTS Mentorias;
@@ -13,10 +13,12 @@ DROP TABLE IF EXISTS ListaPermisos;
 DROP TABLE IF EXISTS Usuarios;
 
 
+
+
 CREATE TABLE Usuarios(
   numSocio INT NOT NULL AUTO_INCREMENT,
   nombreUsuario VARCHAR(255) NOT NULL,
-  contraseña VARCHAR(255) NOT NULL,
+  contrasena VARCHAR(255) NOT NULL,
   rol ENUM('Socio', 'Administrador', 'Presidente') NOT NULL DEFAULT 'Socio',
   nombre VARCHAR(255) NOT NULL,
   apellidos VARCHAR(255) NOT NULL,
@@ -25,7 +27,7 @@ CREATE TABLE Usuarios(
   correo VARCHAR(255) NOT NULL,
   CHECK(correo LIKE '%_@_%._%'),
   CONSTRAINT telefonosValidos CHECK(telefono >= 600000000 AND telefono <= 999999999),
-  CONSTRAINT contraseñaValida CHECK(CHAR_LENGTH(contraseña) >= 8),
+  CONSTRAINT contrasenaValida CHECK(CHAR_LENGTH(contrasena) >= 8),
   PRIMARY KEY(numSocio),
   UNIQUE(correo),
   UNIQUE(telefono)
@@ -63,9 +65,9 @@ CREATE TABLE Asignaturas(
 CREATE TABLE Archivos(
   archivosId INT NOT NULL AUTO_INCREMENT,
   fechaSubida DATE NOT NULL, 
-  formato ENUM('.pdf', '.doc', '.zip', 'png', '.jpg', '.md', '.txt', '.py', '.java') NOT NULL,
+  formato ENUM('.pdf', '.doc', '.zip', '.png', '.jpg', '.md', '.txt', '.py', '.java') NOT NULL,
   direccionArchivo VARCHAR(255) NOT NULL,
-  tamaño VARCHAR(255) NOT NULL, 
+  tamano VARCHAR(255) NOT NULL, 
   numDescargas INT NOT NULL DEFAULT 0,
   verificado INT NOT NULL DEFAULT 0,
   tipo ENUM('Boletín', 'Teoría', 'Examen') NOT NULL,
@@ -131,15 +133,14 @@ CREATE TABLE ArchivosMentorias(
 CREATE TABLE Valoraciones(
   valoracionesId INT NOT NULL AUTO_INCREMENT,
   puntuacion INT NOT NULL,
-  reseña VARCHAR(255) ,
+  resena VARCHAR(255) ,
   respuestaAdministrador VARCHAR(255),
   fechaValoracion DATE NOT NULL,
-  numSocio INT NOT NULL,
   descargador INT NOT NULL,
   respondedor INT,
   archivosId INT NOT NULL,
   CHECK(puntuacion<6 AND puntuacion>=0),
-  CONSTRAINT camposNoVacios CHECK(reseña <> '' AND respuestaAdministrador <> ''),
+  CONSTRAINT camposNoVacios CHECK(resena <> '' AND respuestaAdministrador <> ''),
   PRIMARY KEY(valoracionesId),
   FOREIGN KEY(descargador) REFERENCES Usuarios(numSocio)
 		ON DELETE CASCADE,
@@ -147,7 +148,7 @@ CREATE TABLE Valoraciones(
 ON DELETE SET NULL,
   FOREIGN KEY(archivosId) REFERENCES Archivos(archivosId)
 		ON DELETE CASCADE,
-  UNIQUE(descargador, respondedor, archivosId)
+  UNIQUE(descargador, archivosId)
 );
 
 
@@ -156,7 +157,7 @@ CREATE TABLE Peticiones(
   peticionesId INT NOT NULL AUTO_INCREMENT,
   asunto VARCHAR(255) NOT NULL,
   mensajeUsuario VARCHAR(255) NOT NULL,
-  formato ENUM('.pdf', '.doc', '.zip', 'png', '.jpg', '.md', '.txt', '.py', '.java') NOT NULL,
+  formato ENUM('.pdf', '.doc', '.zip', '.png', '.jpg', '.md', '.txt', '.py', '.java') NOT NULL,
   leido BOOL DEFAULT 0 NOT NULL,
   respuestaAdministrador VARCHAR(255),
   fechaCreacion DATE NOT NULL DEFAULT CURDATE(),
@@ -231,5 +232,5 @@ CREATE TABLE UsuariosArchivos(
 	UNIQUE(revisor, revisado)
 );
 
-INSERT INTO Usuarios (numSocio, nombreUsuario, contraseña, rol, nombre, apellidos, telefono, direccion, correo)
+INSERT INTO Usuarios (numSocio, nombreUsuario, contrasena, rol, nombre, apellidos, telefono, direccion, correo)
 VALUES (-1, '[borrado]', '[borrado]', 'Socio', '[borrado]', '[borrado]', 600000000, '[borrado]', '[borrado]@[borrado].[borrado]');
