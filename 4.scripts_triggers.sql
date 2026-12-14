@@ -42,13 +42,3 @@ BEGIN
 END //
 DELIMITER ;
 
-#DELIMITER //
-#CREATE OR REPLACE TRIGGER fechasConsecuentes
-#BEFORE UPDATE ON Mentorias FOR EACH ROW
-#BEGIN 
-#	IF(NEW.fechaFin IS NOT NULL AND NEW.fechaInicio>NEW.fechaFin) THEN
-#		SIGNAL SQLSTATE '45003' SET MESSAGE_TEXT=
-#			'Fecha no valida';
-#	END IF;
-#END //
-#DELIMITER ;
