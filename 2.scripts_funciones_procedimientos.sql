@@ -296,7 +296,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 pRevisarArchivo(id INT, archId INT)
 	BEGIN DECLARE w VARCHAR(20);
-		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+		SET w =fRolUsuario(id);
 		IF(w='Administrador' OR w='Presidente') THEN
 			SELECT * FROM verArchivosComoAdmin WHERE  archivosId=archId;
 		ELSE
@@ -314,7 +314,7 @@ BEGIN
 	DECLARE v BOOL;
 	DECLARE p INT;
 		SELECT fCalcularPermisos(id) INTO p;
-		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+		SET w = fRolUsuario(id);
 		SELECT verificacion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
 		IF(v=1 AND (w='Presidente' OR w='Administrador'))THEN 
 			INSERT INTO UsuariosArchivos (revisor, revisado) VALUES (id, archId);
@@ -354,7 +354,7 @@ CREATE OR REPLACE PROCEDURE
  	DECLARE v BOOL;
  	DECLARE p INT;
  		SELECT fCalcularPermisos(id) INTO p;
- 		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+ 		SET w =fRolUsuario(id);
  		SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
  			DELETE FROM UsuariosArchivos WHERE revisado = archId;
@@ -448,7 +448,7 @@ DECLARE w VARCHAR(20);
 DECLARE v BOOL;
 DECLARE p INT;
 SELECT fCalcularPermisos(id) INTO p;		
-SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+SET w = fRolUsuario(id);
 SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  		IF(v=1 AND (w='Presidente' OR w='Administrador') AND 'finalizada' <> (SELECT estado FROM Mentorias WHERE MentoriasId = mentId )) THEN 
  			UPDATE Mentorias SET fechaFin=fecha WHERE MentoriasId=mentId;
@@ -468,8 +468,8 @@ BEGIN
  	DECLARE p INT;
  	DECLARE l VARCHAR(20);
  	SELECT fCalcularPermisos(id) INTO p;
- 	SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
- 	SELECT rol INTO l FROM Usuarios WHERE numSocio=idCastigado;
+	SET w = fRolUsuario(id);
+	SET l = fRolUsuario(idCastigado);
  	SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  	IF(v=1 AND w='Administrador' AND l='Socio') THEN
  		INSERT INTO ListaPermisos(fechaCambio, descarga, subida, eliminacion, administracion, verificacion, registro, acceso, usuario) VALUES(CURDATE(), des, sub, 0, 0, ver, reg, acc, idCastigado);
@@ -531,7 +531,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 	pConsultarPermisos(pNumSocio INT, pNumConsultor INT )
 	BEGIN
-		IF (pNumSocio <> pNumConsultor AND (SELECT rol FROM Usuarios WHERE numSocio = pNumConsultor) <> 'Socio' AND ((SELECT rol FROM Usuarios WHERE numSocio = pNumConsultor) = 'Presidente' OR 'Socio' = (SELECT rol FROM Usuarios WHERE numSocio = pNumSocio))) THEN
+		IF (pNumSocio <> pNumConsultor AND fRolUsuario(pNumConsultor) <> 'Socio' AND (fRolUsuario(pNumConsultor) = 'Presidente' OR 'Socio' = fRolUsuario(pNumSocio))) THEN
 			SELECT *
 			FROM ListaPermisos
 			WHERE usuario = pNumSocio;
@@ -721,7 +721,7 @@ CREATE OR REPLACE PROCEDURE
  	DECLARE v BOOL;
  	DECLARE p INT;
  		SELECT fCalcularPermisos(id) INTO p;
- 		SELECT rol INTO w FROM Usuarios WHERE numSocio=id;
+ 		SET w = fRolUsuario(id);
  		SELECT administracion INTO v FROM ListaPermisos WHERE listaPermisosId=p;
  		IF((w='Administrador' OR w='Presidente') AND v=1) THEN
  			DELETE FROM Valoraciones WHERE valoracionesId=valId;
@@ -752,12 +752,12 @@ CREATE OR REPLACE PROCEDURE
 	pConsultarPeticiones(pNumsocio INT, pPeticionesId INT)
 	BEGIN
 		
-		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio' OR pNumSocio = (SELECT peticionador FROM Peticiones WHERE peticionesId = pPeticionesId)) THEN 
+		IF (fRolUsuario(pNumSocio) <> 'Socio' OR pNumSocio = (SELECT peticionador FROM Peticiones WHERE peticionesId = pPeticionesId)) THEN 
 			SELECT *
 			FROM Peticiones
 			WHERE peticionesId = pPeticionesId;
 			
-			IF (((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio)) <> 'Socio' ) THEN 
+			IF (fRolUsuario(pNumSocio) <> 'Socio' ) THEN 
 				
 				UPDATE Peticiones
 				SET leido = TRUE
@@ -854,7 +854,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE
 	pConsultarRechazo(pNumSocio INT, pRechazosId INT)
 	BEGIN
-		IF ((SELECT rol FROM Usuarios WHERE numSocio = pNumSocio) <> 'Socio' OR pNumSocio = (SELECT subidor FROM Rechazos r INNER JOIN Archivos a ON a.archivosId = r.archivosId WHERE r.rechazosId = pRechazosId)) THEN
+		IF (fRolUsuario(pNumSocio) <> 'Socio' OR pNumSocio = (SELECT subidor FROM Rechazos r INNER JOIN Archivos a ON a.archivosId = r.archivosId WHERE r.rechazosId = pRechazosId)) THEN
 			SELECT *
 			FROM Rechazos
 			WHERE rechazosId = pRechazosId;
